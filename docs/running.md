@@ -32,7 +32,7 @@ uv run --locked python scripts/bench.py run --profile smoke --work-dir "$run_dir
 uv run --locked python scripts/bench.py run --profile campaign --work-dir "$run_dir/prepared" --output "$run_dir/campaign"
 ```
 
-Start the campaign after inspecting a successful smoke. Use a new output path for each attempt. Watch `runner.log` for progress. Both profiles select the four-file `time256k` layout. Each query engine gets two CPUs and 4 GiB, Elasticsearch a 2 GiB heap. The local object store and catalogue have separate budgets. Conversion and fixture creation happen outside the query clock. The launcher runs the [pinned upstream harness](https://github.com/f1b0-gh/rsigma-antalya/blob/9208140fde87a0a517d2cab7d792a8af29bcbda2/experimental/sql-performance/run_storage_comparison.py).
+Start the campaign after inspecting a successful smoke. Use a new output path for each attempt. Watch `runner.log` for progress. Both profiles select the four-file `time256k` layout. Each query engine gets two CPUs and 4 GiB, Elasticsearch a 2 GiB heap. The local object store and catalogue have separate budgets. Conversion and fixture creation happen outside the query clock. The launcher runs the [pinned upstream harness](https://github.com/f1b0-gh/rsigma-antalya/blob/b8e5319ed8211aeffe4d115add7606c0723f8b99/experimental/sql-performance/run_storage_comparison.py).
 
 | Evidence | What to check |
 |---|---|

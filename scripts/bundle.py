@@ -12,7 +12,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict
 
 ROOT = Path(__file__).resolve().parents[1]
-REVISION = "9208140fde87a0a517d2cab7d792a8af29bcbda2"
+REVISION = "b8e5319ed8211aeffe4d115add7606c0723f8b99"
 HARNESS = "experimental/sql-performance/run_storage_comparison.py"
 LAB = ("catalogue common harness iceberg iceberg_access iceberg_combined iceberg_layout "
        "iceberg_runner iceberg_tuning run_iceberg_runner run_storage_comparison source_evidence "

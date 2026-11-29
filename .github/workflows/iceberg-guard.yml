@@ -7,7 +7,7 @@ permissions:
   contents: read
 
 env:
-  RSIGMA_REVISION: f7b44307a84376937a08784f758dd9c7eb16a53f
+  RSIGMA_REVISION: 770bd02a4e2a8689aed7a7e84ea003a4023f6d3c
 
 jobs:
   paired:

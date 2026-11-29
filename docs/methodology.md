@@ -2,6 +2,8 @@
 
 A result answers one analyst question on one immutable corpus. Compare routes only when they return the same answer under the same clock, scope and resource budget. Publish one row per contract, route, dataset and session. There is no combined score.
 
+The [substring and regex comparison](search-comparison.md) and [direct Iceberg file-guard benchmark](iceberg-guard.md) document search-specific fixtures, clocks and admission checks.
+
 ## Workloads and admission
 
 | Workload | Unit of work and expected answer | Admission control | Current execution |

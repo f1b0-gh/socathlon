@@ -8,6 +8,8 @@ Benchmarks for detection, hunting and triage. SOCathlon compares the time it tak
 | Retrospective IOC search | Which indicators appeared in this site's telemetry during the interval? | All matching event, indicator and view triples. |
 | Alert triage | What happened on this host in the 15 minutes before and after the alert? | A site-scoped timeline with stable ordering. Measure first-page and complete delivery separately. |
 
+The hosted substring comparison measures a broad count, a selective URL search and a scoped regex hunt on the same events as Lucene. [Results and method](docs/search-comparison.md)
+
 ## Getting started
 
 Run the offline controls and inspect the first runnable comparison with uv. The project pins Python 3.13.13 and its validation dependencies.

@@ -1,12 +1,12 @@
 # Substring and regex comparison
 
-| Workload | RSigma baseline (ms) | RSigma with optimization (ms) | Lucene (ms) |
+| Workload | Antalya baseline (ms) | Antalya with optimization (ms) | Lucene (ms) |
 |---|---:|---:|---:|
 | Hot substring count, 500,000 matches | 7.81–8.16 | count projection 3.97–4.59 | 5.62–6.27 |
 | Iceberg URL search, 144 occurrences | 52.68–53.29 | file index 29.90–34.72 | 56.87–56.88 |
 | Hot + Iceberg regex hunt, 9 events | 17.38–17.59 | trigram prefilter 18.82–19.20 | 9.82–10.42 |
 
-Ranges span two session medians. The URL and count comparisons use pySigma Lucene. The regex compares exact RE2 with a native Lucene regexp. [CI run and samples](https://github.com/f1b0-gh/socathlon/actions/runs/46283182256)
+Ranges span two session medians. The URL and count comparisons use pySigma Lucene. The regex control uses handwritten ClickHouse SQL with RE2 and a native Lucene regexp. [CI run and samples](https://github.com/f1b0-gh/socathlon/actions/runs/46283182256)
 
 Two independent GitHub-hosted sessions use the pinned RSigma converter, ClickHouse and Elasticsearch images. Each query engine has two CPUs and 4 GiB. Timings cover the client request, response decoding and any required result shaping. Each route runs two warmups and twelve measured trials in rotating order. The three-route studies use all six orders twice. Only executions returning the independent expected result qualify.
 

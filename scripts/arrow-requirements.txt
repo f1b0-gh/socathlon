@@ -1,0 +1,4 @@
+# CPython 3.13, Linux x86-64 (manylinux2014 and manylinux_2_28)
+pyarrow==20.0.0 \
+    --hash=sha256:b6953f0114f8d6f3d905d98e987d0924dabce59c3cda380bdfaa25a6201563b4 \
+    --hash=sha256:97c8dc984ed09cb07d618d57d8d4b67a5100a30c3818c2fb0b04599f0da2de7b

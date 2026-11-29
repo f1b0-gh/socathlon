@@ -1,0 +1,17 @@
+{
+  "site": "paris",
+  "range_ms": [1000, 2000],
+  "views": ["host", "url"],
+  "indicators": {"i1": "*.bad.test", "i2": "api?.bad.test"},
+  "events": [
+    {"id": "a", "site": "paris", "ts_ms": 1000, "host": "API1.bad.test", "url": "api1.bad.test"},
+    {"id": "b", "site": "paris", "ts_ms": 1999, "host": "one.bad.test", "url": null},
+    {"id": "c", "site": "lyon", "ts_ms": 1500, "host": "api1.bad.test", "url": ""},
+    {"id": "d", "site": "paris", "ts_ms": 2000, "host": "api2.bad.test", "url": ""},
+    {"id": "e", "site": "paris", "ts_ms": 1500, "host": "good.test", "url": ""}
+  ],
+  "expected": [
+    ["a", "i1", "host"], ["a", "i1", "url"], ["a", "i2", "host"],
+    ["a", "i2", "url"], ["b", "i1", "host"]
+  ]
+}

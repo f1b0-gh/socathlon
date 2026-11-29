@@ -1,0 +1,85 @@
+name: SOCathlon
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Validate only, install a private package, or explicitly measure a cohort
+        type: choice
+        required: true
+        default: plan
+        options: [plan, package-check, smoke-package, smoke-source, campaign-package]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          version: 0.11.17
+          enable-cache: false
+      - run: uv run --locked python -m unittest discover -s tests -v
+      - run: uv run --locked python scripts/bench.py plan --profile campaign
+
+  runtime:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode != 'plan' && github.ref == 'refs/heads/main'
+    needs: validate
+    environment: benchmark-runtime
+    runs-on: ubuntu-24.04
+    concurrency: socathlon-hosted-benchmark
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          version: 0.11.17
+          enable-cache: false
+      - if: inputs.mode == 'smoke-source'
+        name: Prepare the public sources
+        run: uv run --locked python scripts/bench.py prepare --work-dir "$RUNNER_TEMP/prepared"
+      - if: inputs.mode == 'package-check' || inputs.mode == 'smoke-package' || inputs.mode == 'campaign-package'
+        name: Retrieve the pinned private runtime
+        env:
+          BUNDLE: ${{ vars.SOCATHLON_BUNDLE_REF }}
+          PACKAGE_USER: ${{ vars.SOCATHLON_PACKAGE_USER }}
+          PACKAGE_TOKEN: ${{ secrets.SOCATHLON_PACKAGE_TOKEN }}
+        shell: bash
+        run: |
+          [[ "$BUNDLE" =~ ^ghcr\.io/f1b0-gh/socathlon-runtime@sha256:[0-9a-f]{64}$ ]] || { echo "Set an immutable SOCATHLON_BUNDLE_REF"; exit 1; }
+          config=$(mktemp -d "$RUNNER_TEMP/registry-XXXXXX")
+          export DOCKER_CONFIG="$config"
+          trap 'rm -rf -- "$config"' EXIT
+          printf '%s' "$PACKAGE_TOKEN" | docker login ghcr.io --username "$PACKAGE_USER" --password-stdin
+          docker pull "$BUNDLE"
+          handle=$(docker create "$BUNDLE" /unused)
+          trap 'docker rm "$handle" >/dev/null; rm -rf -- "$config"' EXIT
+          mkdir "$RUNNER_TEMP/bundle"
+          docker cp "$handle:/bundle/." "$RUNNER_TEMP/bundle"
+      - if: inputs.mode == 'package-check' || inputs.mode == 'smoke-package' || inputs.mode == 'campaign-package'
+        name: Verify and install without source checkouts
+        run: uv run --locked python scripts/bench.py install --bundle "$RUNNER_TEMP/bundle" --work-dir "$RUNNER_TEMP/prepared" >"$RUNNER_TEMP/install.log" 2>&1
+      - if: inputs.mode == 'smoke-package' || inputs.mode == 'smoke-source' || inputs.mode == 'campaign-package'
+        name: Run the selected cohort
+        env:
+          PROFILE: ${{ inputs.mode == 'campaign-package' && 'campaign' || 'smoke' }}
+        run: uv run --locked python scripts/bench.py run --profile "$PROFILE" --work-dir "$RUNNER_TEMP/prepared" --output "$RUNNER_TEMP/evidence" >"$RUNNER_TEMP/run.log" 2>&1
+      - if: always() && (inputs.mode == 'smoke-package' || inputs.mode == 'smoke-source' || inputs.mode == 'campaign-package')
+        name: Retain the public summary
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: aggregate-${{ inputs.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/summary.json
+          if-no-files-found: warn
+          retention-days: 7

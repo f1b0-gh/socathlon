@@ -1,0 +1,16 @@
+{
+  "site": "paris", "host": "h1", "alert_ms": 1000000, "window_ms": 900000, "page_size": 2,
+  "events": [
+    {"id": "a", "site": "paris", "host": "h1", "ts_ms": 100000, "kind": "login"},
+    {"id": "c", "site": "paris", "host": "h1", "ts_ms": 1000000, "kind": "connect"},
+    {"id": "b", "site": "paris", "host": "h1", "ts_ms": 1000000, "kind": "process"},
+    {"id": "d", "site": "paris", "host": "h1", "ts_ms": 1899999, "kind": "logout"},
+    {"id": "e", "site": "paris", "host": "h1", "ts_ms": 1900000, "kind": "login"},
+    {"id": "f", "site": "lyon", "host": "h1", "ts_ms": 1000000, "kind": "login"},
+    {"id": "g", "site": "paris", "host": "h2", "ts_ms": 1000000, "kind": "login"}
+  ],
+  "expected_pages": [
+    [[100000, "a", "login"], [1000000, "b", "process"]],
+    [[1000000, "c", "connect"], [1899999, "d", "logout"]]
+  ]
+}

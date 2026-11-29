@@ -15,7 +15,8 @@ COLUMNS = "occurrence, event_id"
 ORDER = " ORDER BY occurrence, event_id"
 HOT_DDL = (
     "CREATE TABLE events (occurrence Int64, event_id Int64, site String, ts_ms Int64, "
-    "host Nullable(String), url Nullable(String)) ENGINE=MergeTree ORDER BY occurrence"
+    "host Nullable(String), url Nullable(String), "
+    "url_folded Nullable(String) MATERIALIZED lowerUTF8(url)) ENGINE=MergeTree ORDER BY occurrence"
 )
 
 
@@ -28,7 +29,8 @@ def prepare_hot(client, pin):
     started = perf_counter_ns()
     client.raw(HOT_DDL)
     client.raw(
-        "INSERT INTO events SELECT occurrence, event_id, site, ts_ms, host, url FROM guard_events",
+        "INSERT INTO events (occurrence, event_id, site, ts_ms, host, url) "
+        "SELECT occurrence, event_id, site, ts_ms, host, url FROM guard_events",
         pin["settings"],
     )
     build_ns = perf_counter_ns() - started
@@ -39,6 +41,11 @@ def prepare_hot(client, pin):
         )[0]
     )
     verify(schema["url"], pin["schema"]["url"])
+    verify(schema["url_folded"], schema["url"])
+    folded_bytes = client.rows(
+        "SELECT sum(column_data_compressed_bytes) FROM system.parts_columns WHERE active "
+        "AND database=currentDatabase() AND table='events' AND column='url_folded'"
+    )[0][0][0]
     # The half-open occurrence cut must coincide with complete immutable files.
     audit = (
         "SELECT _path, count(), uniqExact(occurrence), min(occurrence), max(occurrence) "
@@ -72,6 +79,7 @@ def prepare_hot(client, pin):
         "build_ns": build_ns,
         "bytes_on_disk": on_disk,
         "ddl": HOT_DDL,
+        "folded_compressed_bytes": folded_bytes or None,
         "schema": schema,
     }
 
@@ -98,14 +106,12 @@ def esql_rows(services, statement):
     return Outcome(body["values"])
 
 
-def admit_reference(name, execute, oracle, routes, unsupported):
-    actual = execute().value
+def refusal(actual, oracle):
     if actual == oracle:
-        routes[name] = execute
-        return
+        return None
     expected_pairs = Counter(map(tuple, oracle))
     actual_pairs = Counter(map(tuple, actual))
-    unsupported[name] = {
+    return {
         "status": "semantic_mismatch",
         "expected_count": len(oracle),
         "observed_count": len(actual),
@@ -113,6 +119,25 @@ def admit_reference(name, execute, oracle, routes, unsupported):
         "extra": list((actual_pairs - expected_pairs).elements()),
         "actual": actual,
     }
+
+
+def mapped_clickhouse(rule):
+    from sigma.backends.clickhouse import ClickhouseBackend
+    from sigma.collection import SigmaCollection
+    from sigma.processing.pipeline import ProcessingPipeline
+
+    mapping = ProcessingPipeline.from_dict(
+        {
+            "name": "Stored lowercase URL",
+            "priority": 1,
+            "transformations": [
+                {"type": "field_name_mapping", "mapping": {"url": "url_folded"}}
+            ],
+        }
+    )
+    backend = ClickhouseBackend(table_name="events", processing_pipeline=mapping)
+    (sql,) = backend.convert(SigmaCollection.from_yaml(rule))
+    return sql
 
 
 def url_matrix(args, services, client, ice, out):
@@ -143,28 +168,31 @@ def url_matrix(args, services, client, ice, out):
             name: python_conversion(name, rule["rule"])[0]
             for name in ("pysigma_ch", "pysigma_esql")
         }
+        raw["pysigma_ch_folded"] = mapped_clickhouse(rule["rule"])
         statements = {
-            "pysigma_ch": f"SELECT {COLUMNS} FROM ({raw['pysigma_ch']}) WHERE {SCOPE}"
-            + ORDER,
-            "pysigma_esql": raw["pysigma_esql"]
-            + ' | WHERE site == "paris" AND ts_ms >= 1000 AND ts_ms < 2000'
-            " | KEEP occurrence, event_id | SORT occurrence, event_id | LIMIT 1000",
+            key: f"SELECT {COLUMNS} FROM ({raw[key]}) WHERE {SCOPE}" + ORDER
+            for key in ("pysigma_ch", "pysigma_ch_folded")
         }
+        statements.update(
+            {
+                "pysigma_esql": raw["pysigma_esql"]
+                + ' | WHERE site == "paris" AND ts_ms >= 1000 AND ts_ms < 2000'
+                " | KEEP occurrence, event_id | SORT occurrence, event_id | LIMIT 1000",
+            }
+        )
+        raw_result = sql_rows(client, statements["pysigma_ch"]).value
+        raw_refusal = refusal(raw_result, oracle)
+        routes["pysigma_ch"] = partial(
+            sql_rows, client, statements["pysigma_ch_folded"]
+        )
+        verify(routes["pysigma_ch"]().value, oracle)
+        esql = partial(esql_rows, services, statements["pysigma_esql"])
+        esql_refusal = refusal(esql().value, oracle)
         unsupported = {}
-        admit_reference(
-            "pysigma_ch",
-            partial(sql_rows, client, statements["pysigma_ch"]),
-            oracle,
-            routes,
-            unsupported,
-        )
-        admit_reference(
-            "pysigma_esql",
-            partial(esql_rows, services, statements["pysigma_esql"]),
-            oracle,
-            routes,
-            unsupported,
-        )
+        if esql_refusal:
+            unsupported["pysigma_esql"] = esql_refusal
+        else:
+            routes["pysigma_esql"] = esql
         samples = measure(routes, oracle, args.session)
 
     add_counters(client, samples)
@@ -190,6 +218,8 @@ def url_matrix(args, services, client, ice, out):
         mixed_match_counts=branch_counts,
         mixed_ranges={"hot": [0, SPLIT], "pin": [SPLIT, SIZE]},
         rule=rule,
+        raw_url_admission=raw_refusal or {"status": "matched"},
+        pysigma_ch_timed_column="url_folded",
         pysigma_generated=raw,
         pysigma_scoped=statements,
         settings=options,

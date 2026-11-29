@@ -143,7 +143,11 @@ def prepare(args, services, client, ice, out, corpus, size):
                 f"SELECT countIf(Value != id OR User != 'many') FROM {table}", settings
             )[0]
             verify(invalid, [[0]])
-        coverage[name] = dict(rows=proof, selected=matching, identity_query=compiled)
+        coverage[name] = {
+            "rows": proof,
+            "selected": matching,
+            "identity_query": compiled,
+        }
     return tables, {
         "rows": size,
         "input_sha256": input_hash,
@@ -182,7 +186,12 @@ def build_projection(client, table, corpus):
     )[0][0][0]
     if size <= 0:
         raise ValueError(f"No materialized parts for {table}.{name}")
-    return dict(name=name, definition=select, bytes_on_disk=size, build_ns=build_ns)
+    return {
+        "name": name,
+        "definition": select,
+        "bytes_on_disk": size,
+        "build_ns": build_ns,
+    }
 
 
 def routes_for(binary, workload, tables):
@@ -200,7 +209,11 @@ def routes_for(binary, workload, tables):
         )
 
     routes = {
-        name: dict(engine="rsigma_ch", compiled=compile_table(table), settings=options)
+        name: {
+            "engine": "rsigma_ch",
+            "compiled": compile_table(table),
+            "settings": options,
+        }
         for name, (table, options) in tables.items()
     }
     if workload != "grouped":
@@ -213,11 +226,11 @@ def routes_for(binary, workload, tables):
                 compiled = compile_table(table)
         else:
             compiled = routes["hot"]["compiled"]
-        routes["projected"] = dict(
-            engine="rsigma_ch",
-            compiled=compiled,
-            settings={"optimize_use_projections": 1},
-        )
+        routes["projected"] = {
+            "engine": "rsigma_ch",
+            "compiled": compiled,
+            "settings": {"optimize_use_projections": 1},
+        }
     references = {
         "broad": ("pysigma_ch", "pysigma_esql", "pysigma_lucene"),
         "grouped": ("pysigma_esql",),
@@ -226,9 +239,11 @@ def routes_for(binary, workload, tables):
     }
     for engine in references[workload]:
         name = {"pysigma_esql": "esql", "pysigma_lucene": "lucene"}.get(engine, engine)
-        routes[name] = dict(
-            engine=engine, compiled=convert(case, engine, binary, 0, 1), settings={}
-        )
+        routes[name] = {
+            "engine": engine,
+            "compiled": convert(case, engine, binary, 0, 1),
+            "settings": {},
+        }
     return case, routes
 
 

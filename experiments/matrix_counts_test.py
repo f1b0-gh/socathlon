@@ -1,6 +1,6 @@
 import unittest
 
-from matrix_counts import COLD, HOT, check_coverage, check_counters
+from matrix_counts import COLD, HOT, check_counters, check_coverage
 
 
 class MixedCountsTests(unittest.TestCase):
@@ -17,14 +17,14 @@ class MixedCountsTests(unittest.TestCase):
                     check_coverage(corrupted, residues, 16)
 
     def test_every_mixed_sample_requires_both_physical_reads(self):
-        sample = dict(
-            route="mixed",
-            marks=30,
-            files=2,
-            groups=2,
-            read_rows=1_000_000,
-            projections=[],
-        )
+        sample = {
+            "route": "mixed",
+            "marks": 30,
+            "files": 2,
+            "groups": 2,
+            "read_rows": 1_000_000,
+            "projections": [],
+        }
         check_counters([sample])
         for counter in ("marks", "files", "groups"):
             with self.assertRaises(ValueError):
@@ -33,14 +33,14 @@ class MixedCountsTests(unittest.TestCase):
             check_counters([sample | {"projections": ["counts_by_e"]}])
 
     def test_reported_projection_requires_eight_rows(self):
-        sample = dict(
-            route="projected",
-            marks=1,
-            files=0,
-            groups=0,
-            read_rows=8,
-            projections=["events.counts_by_e"],
-        )
+        sample = {
+            "route": "projected",
+            "marks": 1,
+            "files": 0,
+            "groups": 0,
+            "read_rows": 8,
+            "projections": ["events.counts_by_e"],
+        }
         check_counters([sample])
         for change in ({"marks": 0}, {"read_rows": 1_000_000}, {"projections": []}):
             with self.assertRaises(ValueError):

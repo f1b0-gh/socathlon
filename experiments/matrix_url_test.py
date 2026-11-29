@@ -5,8 +5,7 @@ import unittest
 from contextlib import closing
 
 from iceberg_guard_fixture import event, hits
-from matrix_url import PART_SIZE, PARTS, SPLIT, admit_reference, mixed_queries
-from search_campaign import Outcome
+from matrix_url import PART_SIZE, PARTS, SPLIT, mixed_queries, refusal
 
 
 class UrlMatrixTests(unittest.TestCase):
@@ -46,15 +45,8 @@ class UrlMatrixTests(unittest.TestCase):
             )
 
     def test_equal_counts_with_duplicate_pair_do_not_enter_timing(self):
-        routes, unsupported = {}, {}
         expected = [[4, 2], [5, 2]]
-        admit_reference(
-            "candidate",
-            lambda: Outcome([[4, 2], [4, 2]]),
-            expected,
-            routes,
-            unsupported,
-        )
-        self.assertFalse(routes)
-        self.assertEqual(unsupported["candidate"]["missing"], [(5, 2)])
-        self.assertEqual(unsupported["candidate"]["extra"], [(4, 2)])
+        self.assertIsNone(refusal(expected, expected))
+        result = refusal([[4, 2], [4, 2]], expected)
+        self.assertEqual(result["missing"], [(5, 2)])
+        self.assertEqual(result["extra"], [(4, 2)])

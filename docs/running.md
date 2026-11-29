@@ -56,6 +56,7 @@ Pull requests and pushes to `main` run reference checks and print the campaign p
 | `smoke-package` | The same package | Run the 8,192-row aggregate cohort without fetching the private sources |
 | `campaign-package` | The same package | Run the million-event, two-session aggregate comparison on one hosted VM |
 | `smoke-source` | Public Git sources, Rust and Python packages | Build the pinned public baseline and run the same smoke cohort |
+| `campaign-source` | The same pinned public sources | Build the engines’ query generator and run the million-event, two-session comparison |
 
 For an installation check with zero benchmark samples:
 

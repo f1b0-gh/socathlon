@@ -11,7 +11,7 @@ on:
         type: choice
         required: true
         default: plan
-        options: [plan, package-check, smoke-package, smoke-source, campaign-package]
+        options: [plan, package-check, smoke-package, smoke-source, campaign-package, campaign-source]
 
 permissions:
   contents: read
@@ -46,7 +46,7 @@ jobs:
         with:
           version: 0.11.17
           enable-cache: false
-      - if: inputs.mode == 'smoke-source'
+      - if: endsWith(inputs.mode, '-source')
         name: Prepare the public sources
         run: uv run --locked python scripts/bench.py prepare --work-dir "$RUNNER_TEMP/prepared"
       - if: inputs.mode == 'package-check' || inputs.mode == 'smoke-package' || inputs.mode == 'campaign-package'
@@ -70,12 +70,12 @@ jobs:
       - if: inputs.mode == 'package-check' || inputs.mode == 'smoke-package' || inputs.mode == 'campaign-package'
         name: Verify and install without source checkouts
         run: uv run --locked python scripts/bench.py install --bundle "$RUNNER_TEMP/bundle" --work-dir "$RUNNER_TEMP/prepared" >"$RUNNER_TEMP/install.log" 2>&1
-      - if: inputs.mode == 'smoke-package' || inputs.mode == 'smoke-source' || inputs.mode == 'campaign-package'
+      - if: startsWith(inputs.mode, 'smoke-') || startsWith(inputs.mode, 'campaign-')
         name: Run the selected cohort
         env:
-          PROFILE: ${{ inputs.mode == 'campaign-package' && 'campaign' || 'smoke' }}
+          PROFILE: ${{ startsWith(inputs.mode, 'campaign-') && 'campaign' || 'smoke' }}
         run: uv run --locked python scripts/bench.py run --profile "$PROFILE" --work-dir "$RUNNER_TEMP/prepared" --output "$RUNNER_TEMP/evidence" >"$RUNNER_TEMP/run.log" 2>&1
-      - if: always() && (inputs.mode == 'smoke-package' || inputs.mode == 'smoke-source' || inputs.mode == 'campaign-package')
+      - if: always() && (startsWith(inputs.mode, 'smoke-') || startsWith(inputs.mode, 'campaign-'))
         name: Retain the public summary
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

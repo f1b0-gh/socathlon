@@ -1,11 +1,18 @@
 name: SOCathlon substring and regex comparisons
 on:
   workflow_dispatch:
+    inputs:
+      profile:
+        description: Benchmark profile
+        type: choice
+        options: [search, matrix]
+        default: search
   push:
-    branches: [bench/substring-qualification]
+    branches: [bench/substring-qualification, bench/readme-route-matrix]
 permissions:
   contents: read
 env:
+  PROFILE: ${{ inputs.profile || (github.ref_name == 'bench/readme-route-matrix' && 'matrix' || 'search') }}
   RSIGMA_REVISION: b4306ad219576eca57cc792d6ca7d4653232a1f2
 jobs:
   measure:
@@ -51,22 +58,28 @@ jobs:
             --default-index https://pypi.org/simple "$RUNNER_TEMP/rsigma/tests/performance/requirements.txt" \
             scripts/arrow-requirements.txt
           uv pip check --python "$RUNNER_TEMP/runtime/bin/python"
-      - name: Measure broad
+      - name: Measure counts
+        env:
+          COHORT: ${{ env.PROFILE == 'matrix' && 'matrix_counts' || 'broad' }}
         if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
         run: |
-          "$RUNNER_TEMP/runtime/bin/python" -u experiments/search_campaign.py broad \
+          "$RUNNER_TEMP/runtime/bin/python" -u experiments/search_campaign.py "$COHORT" \
             --rsigma "$RUNNER_TEMP/rsigma" --converter "$RUNNER_TEMP/rsigma-performance" \
             --guard "$RUNNER_TEMP/iceberg-wildcard" --output "$RUNNER_TEMP/evidence" --session "${{ matrix.session }}"
-      - name: Measure url
+      - name: Measure URL occurrences
+        env:
+          COHORT: ${{ env.PROFILE == 'matrix' && 'matrix_url' || 'url' }}
         if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
         run: |
-          "$RUNNER_TEMP/runtime/bin/python" -u experiments/search_campaign.py url \
+          "$RUNNER_TEMP/runtime/bin/python" -u experiments/search_campaign.py "$COHORT" \
             --rsigma "$RUNNER_TEMP/rsigma" --converter "$RUNNER_TEMP/rsigma-performance" \
             --guard "$RUNNER_TEMP/iceberg-wildcard" --output "$RUNNER_TEMP/evidence" --session "${{ matrix.session }}"
-      - name: Measure regex
+      - name: Measure scoped regex
+        env:
+          COHORT: ${{ env.PROFILE == 'matrix' && 'matrix_regex' || 'regex' }}
         if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
         run: |
-          "$RUNNER_TEMP/runtime/bin/python" -u experiments/search_campaign.py regex \
+          "$RUNNER_TEMP/runtime/bin/python" -u experiments/search_campaign.py "$COHORT" \
             --rsigma "$RUNNER_TEMP/rsigma" --converter "$RUNNER_TEMP/rsigma-performance" \
             --guard "$RUNNER_TEMP/iceberg-wildcard" --output "$RUNNER_TEMP/evidence" --session "${{ matrix.session }}"
       - name: Retain verified measurements
@@ -76,3 +89,24 @@ jobs:
           name: search-${{ matrix.session }}
           path: ${{ runner.temp }}/evidence/*.json
           if-no-files-found: warn
+  verify-matrix:
+    needs: measure
+    if: inputs.profile == 'matrix' || (github.event_name == 'push' && github.ref_name == 'bench/readme-route-matrix')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: search-*
+          path: ${{ runner.temp }}/artifacts
+      - name: Verify both session artifacts
+        run: python3 experiments/matrix_report.py "$RUNNER_TEMP/artifacts" > "$RUNNER_TEMP/matrix-results.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-results
+          path: ${{ runner.temp }}/matrix-results.json
+          if-no-files-found: error

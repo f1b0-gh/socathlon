@@ -134,7 +134,17 @@ def search_hits(services, index, body):
 
 def main():
     cli = argparse.ArgumentParser()
-    cli.add_argument("cohort", choices=["broad", "url", "regex"])
+    cli.add_argument(
+        "cohort",
+        choices=[
+            "broad",
+            "url",
+            "regex",
+            "matrix_counts",
+            "matrix_url",
+            "matrix_regex",
+        ],
+    )
     cli.add_argument("--rsigma", required=True, type=Path)
     cli.add_argument("--converter", required=True, type=Path)
     cli.add_argument("--guard", required=True, type=Path)
@@ -145,19 +155,27 @@ def main():
     sys.path.insert(1, str(args.rsigma.resolve() / "tests/performance"))
     from harness import Client
     from iceberg import Iceberg
-    from search_regex import regex
+    from matrix_counts import counts
+    from matrix_url import url_matrix
+    from search_regex import regex, regex_matrix
     from search_substrings import broad, url
     from storage_comparison import ComparisonServices
 
+    cohorts = {
+        "broad": broad,
+        "url": url,
+        "regex": regex,
+        "matrix_counts": counts,
+        "matrix_url": url_matrix,
+        "matrix_regex": regex_matrix,
+    }
     args.output.mkdir(exist_ok=True, parents=True)
     with TemporaryDirectory() as folder:
         out = Path(folder)
         with ComparisonServices(out) as services:
             client = Client(services)
             with Iceberg(services, client, out) as ice:
-                result = {"broad": broad, "url": url, "regex": regex}[args.cohort](
-                    args, services, client, ice, out
-                )
+                result = cohorts[args.cohort](args, services, client, ice, out)
             result.update(
                 engines=services.metadata,
                 session=args.session,

@@ -105,7 +105,7 @@ jobs:
       - name: Verify full runner finding identities on a protected snapshot
         shell: bash
         run: |
-          uv venv --python "$(cat .python-version)" "$RUNNER_TEMP/runner-venv"
+          uv venv --python /usr/bin/python3.12 "$RUNNER_TEMP/runner-venv"
           uv pip install --only-binary :all: --python "$RUNNER_TEMP/runner-venv/bin/python" \
             'pyiceberg[pyarrow]==0.10.0' 'pyarrow==20.0.0' 'boto3==1.44.13'
           "$RUNNER_TEMP/runner-venv/bin/python" experiments/iceberg_guard_runner_ci.py \

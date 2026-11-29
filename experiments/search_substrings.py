@@ -2,6 +2,7 @@
 
 import json
 import subprocess
+from contextlib import contextmanager
 from functools import partial
 from pathlib import Path
 from time import perf_counter_ns
@@ -106,7 +107,8 @@ def broad(args, services, client, ice, out):
     }
 
 
-def url(args, services, client, ice, out):
+@contextmanager
+def url_routes(args, services, client, ice, out, *, elastic_index="url-bench"):
     import pyarrow.parquet as pq
     from conversion import python_conversion
 
@@ -129,7 +131,7 @@ def url(args, services, client, ice, out):
         host={"type": "keyword"},
         url={"type": "keyword", "normalizer": "lowercase"},
     )
-    verify(load_index(services, "url-bench", mapping, batches()), 1_000_000)
+    verify(load_index(services, elastic_index, mapping, batches()), 1_000_000)
     (compiled,) = python_conversion("pysigma_lucene", rule["rule"])
     body = {
         "size": 1000,
@@ -148,7 +150,7 @@ def url(args, services, client, ice, out):
     }
 
     def lucene():
-        return Outcome([r["sort"] for r in search_hits(services, "url-bench", body)])
+        return Outcome([r["sort"] for r in search_hits(services, elastic_index, body)])
 
     options = dict(rule["settings"], **pin["settings"])
 
@@ -166,25 +168,32 @@ def url(args, services, client, ice, out):
             verify(current, expected_guard)
             return lake(current)
 
-        samples = measure(
-            {"scan": lake, "index": indexed, "lucene": lucene}, oracle, args.session
+        # Part 2 contains the Kelvin-sign match; part 7 is intentionally uncovered.
+        verify(
+            [sum(n // 125000 == part for n, _ in oracle) for part in (0, 2, 7)],
+            [48, 48, 48],
         )
+        evidence = {
+            "expected": oracle,
+            "index_costs": costs,
+            "files": files,
+            "snapshot": pin["snapshot_id"],
+            "sql": query(rule["predicate"], expected_guard),
+            "elastic_body": body,
+            "elastic_mapping": mapping,
+        }
+        yield {"scan": lake, "index": indexed, "lucene": lucene}, evidence, pin, rule
+
+
+def verify_url_scans(samples):
+    for sample in samples:
+        if sample["route"] in ("scan", "index"):
+            verify(sample["files"], 3 if sample["route"] == "index" else 8)
+
+
+def url(args, services, client, ice, out):
+    with url_routes(args, services, client, ice, out) as (routes, evidence, _, _):
+        samples = measure(routes, evidence["expected"], args.session)
     add_counters(client, samples)
-    for s in samples:
-        if s["route"] != "lucene":
-            verify(s["files"], 3 if s["route"] == "index" else 8)
-    # Part 2 contains the Kelvin-sign match; part 7 is intentionally uncovered.
-    verify(
-        [sum(n // 125000 == part for n, _ in oracle) for part in (0, 2, 7)],
-        [48, 48, 48],
-    )
-    return {
-        "samples": samples,
-        "expected": oracle,
-        "index_costs": costs,
-        "files": files,
-        "snapshot": pin["snapshot_id"],
-        "sql": query(rule["predicate"], expected_guard),
-        "elastic_body": body,
-        "elastic_mapping": mapping,
-    }
+    verify_url_scans(samples)
+    return dict(evidence, samples=samples)

@@ -19,3 +19,11 @@ For promotion of a regex optimization, require identical outputs, confirmed hot 
 The GitHub workflow produces an artifact per session containing measurements, query IDs, read counters and physical setup. The checks use the original event identities independently of engine estimates.
 
 Download both session artifacts into a common directory and run `python3 experiments/search_report.py DIRECTORY` to verify every recorded median against the twelve samples per route and reproduce the two-session ranges, paired time savings and promotion checks. The report checks that all six files came from the same RSigma revision, SOCathlon revision, workflow run and attempt. For the published run linked above, download both artifacts from that run and add `--legacy`. Its files predate embedded workflow identities.
+
+## Complete engine comparison
+
+The `matrix` workflow profile compares single-tier and mixed-tier reads of the same logical events. Each host prepares its own fixtures and runs two warmups and twelve measured queries per admitted route. A pySigma route must return the same scoped identities or aggregate tuples as the independent oracle. The artifact retains the reason when a route is refused.
+
+The mixed aggregate reads a disjoint split of a million-event source. The high-cardinality distinct fixture puts 500,000 selected values into one group and records exact and approximate results separately. The URL case counts occurrences, including repeated event IDs. The regex case checks all ten source occurrences before comparing the nine deduplicated results; hot-only and Iceberg-only controls each contain the complete input from both tiers.
+
+Select `matrix` when dispatching `search-comparison.yml`. The verification job recomputes all medians from the two session artifacts, checks the input and workflow identities, and writes `matrix-results.json`. To reproduce it locally, run `python3 experiments/matrix_report.py DIRECTORY` with `search-A/` and `search-B/` under that directory.

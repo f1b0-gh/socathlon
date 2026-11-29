@@ -1,0 +1,2315 @@
+{
+  "expected": [
+    [
+      4,
+      2
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      9,
+      4
+    ],
+    [
+      8196,
+      4098
+    ],
+    [
+      8197,
+      4098
+    ],
+    [
+      8201,
+      4100
+    ],
+    [
+      16388,
+      8194
+    ],
+    [
+      16389,
+      8194
+    ],
+    [
+      16393,
+      8196
+    ],
+    [
+      24580,
+      12290
+    ],
+    [
+      24581,
+      12290
+    ],
+    [
+      24585,
+      12292
+    ],
+    [
+      32772,
+      16386
+    ],
+    [
+      32773,
+      16386
+    ],
+    [
+      32777,
+      16388
+    ],
+    [
+      40964,
+      20482
+    ],
+    [
+      40965,
+      20482
+    ],
+    [
+      40969,
+      20484
+    ],
+    [
+      49156,
+      24578
+    ],
+    [
+      49157,
+      24578
+    ],
+    [
+      49161,
+      24580
+    ],
+    [
+      57348,
+      28674
+    ],
+    [
+      57349,
+      28674
+    ],
+    [
+      57353,
+      28676
+    ],
+    [
+      65540,
+      32770
+    ],
+    [
+      65541,
+      32770
+    ],
+    [
+      65545,
+      32772
+    ],
+    [
+      73732,
+      36866
+    ],
+    [
+      73733,
+      36866
+    ],
+    [
+      73737,
+      36868
+    ],
+    [
+      81924,
+      40962
+    ],
+    [
+      81925,
+      40962
+    ],
+    [
+      81929,
+      40964
+    ],
+    [
+      90116,
+      45058
+    ],
+    [
+      90117,
+      45058
+    ],
+    [
+      90121,
+      45060
+    ],
+    [
+      98308,
+      49154
+    ],
+    [
+      98309,
+      49154
+    ],
+    [
+      98313,
+      49156
+    ],
+    [
+      106500,
+      53250
+    ],
+    [
+      106501,
+      53250
+    ],
+    [
+      106505,
+      53252
+    ],
+    [
+      114692,
+      57346
+    ],
+    [
+      114693,
+      57346
+    ],
+    [
+      114697,
+      57348
+    ],
+    [
+      122884,
+      61442
+    ],
+    [
+      122885,
+      61442
+    ],
+    [
+      122889,
+      61444
+    ],
+    [
+      250004,
+      125002
+    ],
+    [
+      250005,
+      125002
+    ],
+    [
+      250009,
+      125004
+    ],
+    [
+      258196,
+      129098
+    ],
+    [
+      258197,
+      129098
+    ],
+    [
+      258201,
+      129100
+    ],
+    [
+      266388,
+      133194
+    ],
+    [
+      266389,
+      133194
+    ],
+    [
+      266393,
+      133196
+    ],
+    [
+      274580,
+      137290
+    ],
+    [
+      274581,
+      137290
+    ],
+    [
+      274585,
+      137292
+    ],
+    [
+      282772,
+      141386
+    ],
+    [
+      282773,
+      141386
+    ],
+    [
+      282777,
+      141388
+    ],
+    [
+      290964,
+      145482
+    ],
+    [
+      290965,
+      145482
+    ],
+    [
+      290969,
+      145484
+    ],
+    [
+      299156,
+      149578
+    ],
+    [
+      299157,
+      149578
+    ],
+    [
+      299161,
+      149580
+    ],
+    [
+      307348,
+      153674
+    ],
+    [
+      307349,
+      153674
+    ],
+    [
+      307353,
+      153676
+    ],
+    [
+      315540,
+      157770
+    ],
+    [
+      315541,
+      157770
+    ],
+    [
+      315545,
+      157772
+    ],
+    [
+      323732,
+      161866
+    ],
+    [
+      323733,
+      161866
+    ],
+    [
+      323737,
+      161868
+    ],
+    [
+      331924,
+      165962
+    ],
+    [
+      331925,
+      165962
+    ],
+    [
+      331929,
+      165964
+    ],
+    [
+      340116,
+      170058
+    ],
+    [
+      340117,
+      170058
+    ],
+    [
+      340121,
+      170060
+    ],
+    [
+      348308,
+      174154
+    ],
+    [
+      348309,
+      174154
+    ],
+    [
+      348313,
+      174156
+    ],
+    [
+      356500,
+      178250
+    ],
+    [
+      356501,
+      178250
+    ],
+    [
+      356505,
+      178252
+    ],
+    [
+      364692,
+      182346
+    ],
+    [
+      364693,
+      182346
+    ],
+    [
+      364697,
+      182348
+    ],
+    [
+      372884,
+      186442
+    ],
+    [
+      372885,
+      186442
+    ],
+    [
+      372889,
+      186444
+    ],
+    [
+      875004,
+      437502
+    ],
+    [
+      875005,
+      437502
+    ],
+    [
+      875009,
+      437504
+    ],
+    [
+      883196,
+      441598
+    ],
+    [
+      883197,
+      441598
+    ],
+    [
+      883201,
+      441600
+    ],
+    [
+      891388,
+      445694
+    ],
+    [
+      891389,
+      445694
+    ],
+    [
+      891393,
+      445696
+    ],
+    [
+      899580,
+      449790
+    ],
+    [
+      899581,
+      449790
+    ],
+    [
+      899585,
+      449792
+    ],
+    [
+      907772,
+      453886
+    ],
+    [
+      907773,
+      453886
+    ],
+    [
+      907777,
+      453888
+    ],
+    [
+      915964,
+      457982
+    ],
+    [
+      915965,
+      457982
+    ],
+    [
+      915969,
+      457984
+    ],
+    [
+      924156,
+      462078
+    ],
+    [
+      924157,
+      462078
+    ],
+    [
+      924161,
+      462080
+    ],
+    [
+      932348,
+      466174
+    ],
+    [
+      932349,
+      466174
+    ],
+    [
+      932353,
+      466176
+    ],
+    [
+      940540,
+      470270
+    ],
+    [
+      940541,
+      470270
+    ],
+    [
+      940545,
+      470272
+    ],
+    [
+      948732,
+      474366
+    ],
+    [
+      948733,
+      474366
+    ],
+    [
+      948737,
+      474368
+    ],
+    [
+      956924,
+      478462
+    ],
+    [
+      956925,
+      478462
+    ],
+    [
+      956929,
+      478464
+    ],
+    [
+      965116,
+      482558
+    ],
+    [
+      965117,
+      482558
+    ],
+    [
+      965121,
+      482560
+    ],
+    [
+      973308,
+      486654
+    ],
+    [
+      973309,
+      486654
+    ],
+    [
+      973313,
+      486656
+    ],
+    [
+      981500,
+      490750
+    ],
+    [
+      981501,
+      490750
+    ],
+    [
+      981505,
+      490752
+    ],
+    [
+      989692,
+      494846
+    ],
+    [
+      989693,
+      494846
+    ],
+    [
+      989697,
+      494848
+    ],
+    [
+      997884,
+      498942
+    ],
+    [
+      997885,
+      498942
+    ],
+    [
+      997889,
+      498944
+    ]
+  ],
+  "index_costs": {
+    "build_ns": 564494036,
+    "index_bytes": 702,
+    "coverage_bytes": 489
+  },
+  "files": {
+    "part-0.parquet": {
+      "bytes": 1177902,
+      "sha256": "048dfc8e776645135235fe72e83750539e3b7de769b01c544c76e88c7109fa71"
+    },
+    "part-1.parquet": {
+      "bytes": 1177114,
+      "sha256": "4df4adcba1e21762a99d56192c2c17bd88d53a08fc69b17270a8b523704f13fb"
+    },
+    "part-2.parquet": {
+      "bytes": 1156332,
+      "sha256": "d7eaf487720f1765e85f7883aeec9b6bad398cad2aee2ed75f6cdb20ada11757"
+    },
+    "part-3.parquet": {
+      "bytes": 1156563,
+      "sha256": "e5bc6d37fcd935a366a6727bea50e3978a5e53371eb93305f77235805e25934c"
+    },
+    "part-4.parquet": {
+      "bytes": 1157123,
+      "sha256": "b1e75e3ba836c1bcf3b58804c2b2cee7d38ed66beff116850e106890c5f7f767"
+    },
+    "part-5.parquet": {
+      "bytes": 1157798,
+      "sha256": "f34a1468b1eaa8e34af419690feeb8442753534e1bf3b6c491c2e03051697727"
+    },
+    "part-6.parquet": {
+      "bytes": 1156055,
+      "sha256": "4f7b199c90947cf9bf81495fc0e4ea00c294fe12acc7013e2cc48acdb928de57"
+    },
+    "part-7.parquet": {
+      "bytes": 1177044,
+      "sha256": "9648f13900a105eeec32ea6a760e2800aea06c4cee30193a31285b142d317176"
+    }
+  },
+  "snapshot": 8965916318098927782,
+  "sql": "SELECT occurrence, event_id FROM guard_events WHERE (_path NOT IN ('s3://warehouse/staging/part-1.parquet', 's3://warehouse/staging/part-3.parquet', 's3://warehouse/staging/part-4.parquet', 's3://warehouse/staging/part-5.parquet', 's3://warehouse/staging/part-6.parquet')) AND site = 'paris' AND ts_ms >= 1000 AND ts_ms < 2000 AND (lowerUTF8(if(toTypeName(`url`) = 'Nullable(String)', CAST(`url`, if(toTypeName(`url`) = 'Nullable(String)', toTypeName(`url`), 'Nullable(String)')), toString(throwIf(NOT (toTypeName(`url`) = 'Nullable(String)'), 'RSigma: scalar source schema changed')))) LIKE '%attack%') ORDER BY occurrence, event_id",
+  "elastic_body": {
+    "size": 1000,
+    "track_total_hits": true,
+    "_source": false,
+    "sort": [
+      "occurrence",
+      "event_id"
+    ],
+    "query": {
+      "bool": {
+        "filter": [
+          {
+            "bool": {
+              "must": [
+                {
+                  "query_string": {
+                    "query": "url:*attack*",
+                    "analyze_wildcard": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "term": {
+              "site": "paris"
+            }
+          },
+          {
+            "range": {
+              "ts_ms": {
+                "gte": 1000,
+                "lt": 2000
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "elastic_mapping": {
+    "occurrence": {
+      "type": "long"
+    },
+    "event_id": {
+      "type": "long"
+    },
+    "ts_ms": {
+      "type": "long"
+    },
+    "site": {
+      "type": "keyword"
+    },
+    "host": {
+      "type": "keyword"
+    },
+    "url": {
+      "type": "keyword",
+      "normalizer": "lowercase"
+    }
+  },
+  "samples": [
+    {
+      "route": "index",
+      "iteration": -2,
+      "wall_ns": 44699429,
+      "query_id": "rsigma-experiment-fcc41e253b25447f93f18e25e089dd38",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 3,
+      "groups": 48
+    },
+    {
+      "route": "lucene",
+      "iteration": -2,
+      "wall_ns": 126300727,
+      "query_id": null
+    },
+    {
+      "route": "hot",
+      "iteration": -2,
+      "wall_ns": 31504945,
+      "query_id": "rsigma-experiment-687ad456396b4f87abaa817a99d69955",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "mixed",
+      "iteration": -2,
+      "wall_ns": 50973239,
+      "query_id": "rsigma-experiment-6910393e54b24228b1c543cc0aab9583",
+      "read_rows": 254048,
+      "projections": [],
+      "marks": 31,
+      "files": 6,
+      "groups": 96
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": -2,
+      "wall_ns": 19573900,
+      "query_id": "rsigma-experiment-d7b1a3bde02c41bc85a4d3530c10ed95",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": -2,
+      "wall_ns": 90407798,
+      "query_id": null
+    },
+    {
+      "route": "scan",
+      "iteration": -2,
+      "wall_ns": 57814947,
+      "query_id": "rsigma-experiment-4e4bde03e9444c93816cb6e75f7aac8f",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 8,
+      "groups": 128
+    },
+    {
+      "route": "scan",
+      "iteration": -1,
+      "wall_ns": 54775889,
+      "query_id": "rsigma-experiment-ddbc310b6f7d43d8a1a19c40bff6914a",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 8,
+      "groups": 128
+    },
+    {
+      "route": "index",
+      "iteration": -1,
+      "wall_ns": 38073482,
+      "query_id": "rsigma-experiment-c3cb9fd96a5b48d985c247e5486d3fc2",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 3,
+      "groups": 48
+    },
+    {
+      "route": "lucene",
+      "iteration": -1,
+      "wall_ns": 60496232,
+      "query_id": null
+    },
+    {
+      "route": "hot",
+      "iteration": -1,
+      "wall_ns": 29142568,
+      "query_id": "rsigma-experiment-10f55ffb77644a1b9c851902ee1daddc",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "mixed",
+      "iteration": -1,
+      "wall_ns": 53909217,
+      "query_id": "rsigma-experiment-1fd3ff2839f642f6a82ce0ac32c4da36",
+      "read_rows": 254048,
+      "projections": [],
+      "marks": 31,
+      "files": 6,
+      "groups": 96
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": -1,
+      "wall_ns": 24623938,
+      "query_id": "rsigma-experiment-861d59c8812c452593c3e1f8adeb0e8d",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": -1,
+      "wall_ns": 89039221,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 0,
+      "wall_ns": 25840563,
+      "query_id": "rsigma-experiment-b8514bd96eed4f389faabce9c2128dbc",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "mixed",
+      "iteration": 0,
+      "wall_ns": 59848721,
+      "query_id": "rsigma-experiment-17ecc10143f74f0f8d80726f8ea0ab17",
+      "read_rows": 254048,
+      "projections": [],
+      "marks": 31,
+      "files": 6,
+      "groups": 96
+    },
+    {
+      "route": "hot",
+      "iteration": 0,
+      "wall_ns": 38302649,
+      "query_id": "rsigma-experiment-45d08f29b0bf4c37a26b83292c526095",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "lucene",
+      "iteration": 0,
+      "wall_ns": 65157405,
+      "query_id": null
+    },
+    {
+      "route": "index",
+      "iteration": 0,
+      "wall_ns": 38510329,
+      "query_id": "rsigma-experiment-dc974e8dfea14ba7a2a84dad6ad66a64",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 3,
+      "groups": 48
+    },
+    {
+      "route": "scan",
+      "iteration": 0,
+      "wall_ns": 49618922,
+      "query_id": "rsigma-experiment-2df744a43ded4a6387bc69427e673d9a",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 8,
+      "groups": 128
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 0,
+      "wall_ns": 71175901,
+      "query_id": null
+    },
+    {
+      "route": "mixed",
+      "iteration": 1,
+      "wall_ns": 63720492,
+      "query_id": "rsigma-experiment-0ff63c97f93840f99b1420ba3524033c",
+      "read_rows": 254048,
+      "projections": [],
+      "marks": 31,
+      "files": 6,
+      "groups": 96
+    },
+    {
+      "route": "hot",
+      "iteration": 1,
+      "wall_ns": 35964658,
+      "query_id": "rsigma-experiment-c59ee71d532a4766ad2ac776c6f42956",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "lucene",
+      "iteration": 1,
+      "wall_ns": 52255361,
+      "query_id": null
+    },
+    {
+      "route": "index",
+      "iteration": 1,
+      "wall_ns": 40177819,
+      "query_id": "rsigma-experiment-61b60b4bda66439e87e8195287309312",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 3,
+      "groups": 48
+    },
+    {
+      "route": "scan",
+      "iteration": 1,
+      "wall_ns": 62560991,
+      "query_id": "rsigma-experiment-e40cc83f5a094530bd32a065dcc6a0f3",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 8,
+      "groups": 128
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 1,
+      "wall_ns": 66279857,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 1,
+      "wall_ns": 25101340,
+      "query_id": "rsigma-experiment-8b1bf95547684892882b00bc54430eef",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "hot",
+      "iteration": 2,
+      "wall_ns": 35488610,
+      "query_id": "rsigma-experiment-640816ac72354f2abddc01c712b47442",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "lucene",
+      "iteration": 2,
+      "wall_ns": 52901528,
+      "query_id": null
+    },
+    {
+      "route": "index",
+      "iteration": 2,
+      "wall_ns": 35557391,
+      "query_id": "rsigma-experiment-2ae9670a11144dc9b3e0ee8a15445367",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 3,
+      "groups": 48
+    },
+    {
+      "route": "scan",
+      "iteration": 2,
+      "wall_ns": 58423210,
+      "query_id": "rsigma-experiment-9bdcc23c512e481c9fd60a57f832f294",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 8,
+      "groups": 128
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 2,
+      "wall_ns": 67809042,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 2,
+      "wall_ns": 23226358,
+      "query_id": "rsigma-experiment-e8f9d3cb5c4e48c4b9d5796cf060b249",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "mixed",
+      "iteration": 2,
+      "wall_ns": 64132036,
+      "query_id": "rsigma-experiment-4097c7655e7945f885606bd60450be0f",
+      "read_rows": 254048,
+      "projections": [],
+      "marks": 31,
+      "files": 6,
+      "groups": 96
+    },
+    {
+      "route": "lucene",
+      "iteration": 3,
+      "wall_ns": 62104000,
+      "query_id": null
+    },
+    {
+      "route": "index",
+      "iteration": 3,
+      "wall_ns": 40391844,
+      "query_id": "rsigma-experiment-49b438529d14400dbfb92896fd0cef8e",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 3,
+      "groups": 48
+    },
+    {
+      "route": "scan",
+      "iteration": 3,
+      "wall_ns": 58986236,
+      "query_id": "rsigma-experiment-ca0aaf04579f40869c58a6247194d0e0",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 8,
+      "groups": 128
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 3,
+      "wall_ns": 62460614,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 3,
+      "wall_ns": 20050999,
+      "query_id": "rsigma-experiment-047e62468b0c42e88867c0fcff2e482c",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "mixed",
+      "iteration": 3,
+      "wall_ns": 48790517,
+      "query_id": "rsigma-experiment-19208f5ab1734bcb8f9d6c09ce8f265d",
+      "read_rows": 254048,
+      "projections": [],
+      "marks": 31,
+      "files": 6,
+      "groups": 96
+    },
+    {
+      "route": "hot",
+      "iteration": 3,
+      "wall_ns": 34383398,
+      "query_id": "rsigma-experiment-31c78c7aafd047739b74c8d8d34c4cf8",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "index",
+      "iteration": 4,
+      "wall_ns": 29094208,
+      "query_id": "rsigma-experiment-1d44c79f74b9481fa908dcf229d76847",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 3,
+      "groups": 48
+    },
+    {
+      "route": "scan",
+      "iteration": 4,
+      "wall_ns": 53394662,
+      "query_id": "rsigma-experiment-cea5c353cea84ddb9c6e8f1a32cba0d9",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 8,
+      "groups": 128
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 4,
+      "wall_ns": 68454828,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 4,
+      "wall_ns": 20599834,
+      "query_id": "rsigma-experiment-ff9970b311814f629114aaeeb6306928",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "mixed",
+      "iteration": 4,
+      "wall_ns": 55019956,
+      "query_id": "rsigma-experiment-5bae1a62468143359dd0dfadb047b8d6",
+      "read_rows": 254048,
+      "projections": [],
+      "marks": 31,
+      "files": 6,
+      "groups": 96
+    },
+    {
+      "route": "hot",
+      "iteration": 4,
+      "wall_ns": 28436433,
+      "query_id": "rsigma-experiment-f4e54553c9ec44d69f4ed3a9b673ba81",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "lucene",
+      "iteration": 4,
+      "wall_ns": 56094197,
+      "query_id": null
+    },
+    {
+      "route": "scan",
+      "iteration": 5,
+      "wall_ns": 52638963,
+      "query_id": "rsigma-experiment-cc11bfb9fba9416aafbcb4624dc6d5b2",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 8,
+      "groups": 128
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 5,
+      "wall_ns": 60326302,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 5,
+      "wall_ns": 24182341,
+      "query_id": "rsigma-experiment-b2c5ec48717040a9b138c8ae03035df5",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "mixed",
+      "iteration": 5,
+      "wall_ns": 52557163,
+      "query_id": "rsigma-experiment-8dee23eb0cce4ce5ab05d9100081b8be",
+      "read_rows": 254048,
+      "projections": [],
+      "marks": 31,
+      "files": 6,
+      "groups": 96
+    },
+    {
+      "route": "hot",
+      "iteration": 5,
+      "wall_ns": 34497085,
+      "query_id": "rsigma-experiment-4fa1cdf0582f47dc90c88c27fe0582d4",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "lucene",
+      "iteration": 5,
+      "wall_ns": 52936890,
+      "query_id": null
+    },
+    {
+      "route": "index",
+      "iteration": 5,
+      "wall_ns": 31186968,
+      "query_id": "rsigma-experiment-f057f1fe80554414a3834a7291f0dc98",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 3,
+      "groups": 48
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 6,
+      "wall_ns": 66703208,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 6,
+      "wall_ns": 26481179,
+      "query_id": "rsigma-experiment-4e57e680bc0a42d99c9f492adfb37b4d",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "mixed",
+      "iteration": 6,
+      "wall_ns": 64610529,
+      "query_id": "rsigma-experiment-c8147bbfd048446ebd634955edbb1bf6",
+      "read_rows": 254048,
+      "projections": [],
+      "marks": 31,
+      "files": 6,
+      "groups": 96
+    },
+    {
+      "route": "hot",
+      "iteration": 6,
+      "wall_ns": 36523097,
+      "query_id": "rsigma-experiment-f8d32b75a75b454f9232edba66cfacfd",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "lucene",
+      "iteration": 6,
+      "wall_ns": 50402908,
+      "query_id": null
+    },
+    {
+      "route": "index",
+      "iteration": 6,
+      "wall_ns": 34654176,
+      "query_id": "rsigma-experiment-2a37685d84c748bbbc44306486604b63",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 3,
+      "groups": 48
+    },
+    {
+      "route": "scan",
+      "iteration": 6,
+      "wall_ns": 56238775,
+      "query_id": "rsigma-experiment-c31898afb77c4585b9dc5551d8300ca6",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 8,
+      "groups": 128
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 7,
+      "wall_ns": 63960284,
+      "query_id": null
+    },
+    {
+      "route": "scan",
+      "iteration": 7,
+      "wall_ns": 49955085,
+      "query_id": "rsigma-experiment-63845a62dac14e73aea6f865aaeede17",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 8,
+      "groups": 128
+    },
+    {
+      "route": "index",
+      "iteration": 7,
+      "wall_ns": 37369590,
+      "query_id": "rsigma-experiment-2468a1f43f344408876ceaecacdd048c",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 3,
+      "groups": 48
+    },
+    {
+      "route": "lucene",
+      "iteration": 7,
+      "wall_ns": 52688301,
+      "query_id": null
+    },
+    {
+      "route": "hot",
+      "iteration": 7,
+      "wall_ns": 34810274,
+      "query_id": "rsigma-experiment-3753e89061d74670a82912be619effe3",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "mixed",
+      "iteration": 7,
+      "wall_ns": 54916004,
+      "query_id": "rsigma-experiment-f42f68b43cec49878e72b9218628fb31",
+      "read_rows": 254048,
+      "projections": [],
+      "marks": 31,
+      "files": 6,
+      "groups": 96
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 7,
+      "wall_ns": 19493462,
+      "query_id": "rsigma-experiment-6c495e880a134f8789280cadb1fd6ed1",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 8,
+      "wall_ns": 19410600,
+      "query_id": "rsigma-experiment-40cc8ddb90244359aab0aca66a71bf21",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 8,
+      "wall_ns": 60386335,
+      "query_id": null
+    },
+    {
+      "route": "scan",
+      "iteration": 8,
+      "wall_ns": 53452527,
+      "query_id": "rsigma-experiment-af122436d3c74fe2bc9ef5b9c3aaa78d",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 8,
+      "groups": 128
+    },
+    {
+      "route": "index",
+      "iteration": 8,
+      "wall_ns": 31104317,
+      "query_id": "rsigma-experiment-1e9515f585d1407ebcf2ba7397d0abcf",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 3,
+      "groups": 48
+    },
+    {
+      "route": "lucene",
+      "iteration": 8,
+      "wall_ns": 50356405,
+      "query_id": null
+    },
+    {
+      "route": "hot",
+      "iteration": 8,
+      "wall_ns": 28641113,
+      "query_id": "rsigma-experiment-4b3e225bb7eb48428ba933261c63f59f",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "mixed",
+      "iteration": 8,
+      "wall_ns": 48546048,
+      "query_id": "rsigma-experiment-7958c4e483ff4dd99e89efad2351d412",
+      "read_rows": 254048,
+      "projections": [],
+      "marks": 31,
+      "files": 6,
+      "groups": 96
+    },
+    {
+      "route": "mixed",
+      "iteration": 9,
+      "wall_ns": 50278410,
+      "query_id": "rsigma-experiment-f6494ab637264b619f607707b514ad12",
+      "read_rows": 254048,
+      "projections": [],
+      "marks": 31,
+      "files": 6,
+      "groups": 96
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 9,
+      "wall_ns": 20027825,
+      "query_id": "rsigma-experiment-93f41e1a37f94376a3d9758167dcc12b",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 9,
+      "wall_ns": 71648405,
+      "query_id": null
+    },
+    {
+      "route": "scan",
+      "iteration": 9,
+      "wall_ns": 56179613,
+      "query_id": "rsigma-experiment-4539cb78019746e793ac3af234fb623b",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 8,
+      "groups": 128
+    },
+    {
+      "route": "index",
+      "iteration": 9,
+      "wall_ns": 33001985,
+      "query_id": "rsigma-experiment-45b0585b067f457ca07c7df087c92e79",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 3,
+      "groups": 48
+    },
+    {
+      "route": "lucene",
+      "iteration": 9,
+      "wall_ns": 50093627,
+      "query_id": null
+    },
+    {
+      "route": "hot",
+      "iteration": 9,
+      "wall_ns": 32088000,
+      "query_id": "rsigma-experiment-df8267c4b12643699f2fbc0ba3b9de6d",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "hot",
+      "iteration": 10,
+      "wall_ns": 28040110,
+      "query_id": "rsigma-experiment-34f5fe33026b4c3abde456c8ee6b9a39",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "mixed",
+      "iteration": 10,
+      "wall_ns": 50093728,
+      "query_id": "rsigma-experiment-9db85ed0bcae4d209928fdff3e3513f3",
+      "read_rows": 254048,
+      "projections": [],
+      "marks": 31,
+      "files": 6,
+      "groups": 96
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 10,
+      "wall_ns": 19394636,
+      "query_id": "rsigma-experiment-8fac4b64810a46dbb33117361b1a5b10",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 10,
+      "wall_ns": 63736110,
+      "query_id": null
+    },
+    {
+      "route": "scan",
+      "iteration": 10,
+      "wall_ns": 52836603,
+      "query_id": "rsigma-experiment-8e5982da6b024b1ba4b99f99b3884b6c",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 8,
+      "groups": 128
+    },
+    {
+      "route": "index",
+      "iteration": 10,
+      "wall_ns": 30836433,
+      "query_id": "rsigma-experiment-5e2d741a6e354f1088e0fbd7ff3c5f78",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 3,
+      "groups": 48
+    },
+    {
+      "route": "lucene",
+      "iteration": 10,
+      "wall_ns": 50232170,
+      "query_id": null
+    },
+    {
+      "route": "lucene",
+      "iteration": 11,
+      "wall_ns": 49075294,
+      "query_id": null
+    },
+    {
+      "route": "hot",
+      "iteration": 11,
+      "wall_ns": 28907944,
+      "query_id": "rsigma-experiment-65e46dc9f9bc4018a2df591844f1ab90",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "mixed",
+      "iteration": 11,
+      "wall_ns": 53493707,
+      "query_id": "rsigma-experiment-ef67b816201f4126b02a98bffc6d1c5b",
+      "read_rows": 254048,
+      "projections": [],
+      "marks": 31,
+      "files": 6,
+      "groups": 96
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 11,
+      "wall_ns": 21140668,
+      "query_id": "rsigma-experiment-063e9cde726b46358b953cb05eb6c7c1",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 11,
+      "wall_ns": 64288755,
+      "query_id": null
+    },
+    {
+      "route": "scan",
+      "iteration": 11,
+      "wall_ns": 65857836,
+      "query_id": "rsigma-experiment-51f11ae6d66140f3965db1b83d42e291",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 8,
+      "groups": 128
+    },
+    {
+      "route": "index",
+      "iteration": 11,
+      "wall_ns": 37056901,
+      "query_id": "rsigma-experiment-69ffbf3359d140d494d72a8fa9d1e321",
+      "read_rows": 144,
+      "projections": [],
+      "marks": 0,
+      "files": 3,
+      "groups": 48
+    }
+  ],
+  "unsupported": {},
+  "hot_storage": {
+    "build_ns": 366531708,
+    "bytes_on_disk": 23135414,
+    "ddl": "CREATE TABLE events (occurrence Int64, event_id Int64, site String, ts_ms Int64, host Nullable(String), url Nullable(String), url_folded Nullable(String) MATERIALIZED lowerUTF8(url)) ENGINE=MergeTree ORDER BY occurrence",
+    "folded_compressed_bytes": 5229543,
+    "schema": {
+      "occurrence": "Int64",
+      "event_id": "Int64",
+      "site": "String",
+      "ts_ms": "Int64",
+      "host": "Nullable(String)",
+      "url": "Nullable(String)",
+      "url_folded": "Nullable(String)"
+    }
+  },
+  "hot_sql": "SELECT occurrence, event_id FROM events WHERE site = 'paris' AND ts_ms >= 1000 AND ts_ms < 2000 AND (lowerUTF8(if(toTypeName(`url`) = 'Nullable(String)', CAST(`url`, if(toTypeName(`url`) = 'Nullable(String)', toTypeName(`url`), 'Nullable(String)')), toString(throwIf(NOT (toTypeName(`url`) = 'Nullable(String)'), 'RSigma: scalar source schema changed')))) LIKE '%attack%') ORDER BY occurrence, event_id",
+  "mixed_sql": "SELECT occurrence, event_id FROM (SELECT occurrence, event_id FROM events WHERE site = 'paris' AND ts_ms >= 1000 AND ts_ms < 2000 AND (lowerUTF8(if(toTypeName(`url`) = 'Nullable(String)', CAST(`url`, if(toTypeName(`url`) = 'Nullable(String)', toTypeName(`url`), 'Nullable(String)')), toString(throwIf(NOT (toTypeName(`url`) = 'Nullable(String)'), 'RSigma: scalar source schema changed')))) LIKE '%attack%') AND occurrence >= 0 AND occurrence < 250000 UNION ALL SELECT occurrence, event_id FROM guard_events WHERE site = 'paris' AND ts_ms >= 1000 AND ts_ms < 2000 AND (lowerUTF8(if(toTypeName(`url`) = 'Nullable(String)', CAST(`url`, if(toTypeName(`url`) = 'Nullable(String)', toTypeName(`url`), 'Nullable(String)')), toString(throwIf(NOT (toTypeName(`url`) = 'Nullable(String)'), 'RSigma: scalar source schema changed')))) LIKE '%attack%') AND occurrence >= 250000 AND occurrence < 1000000 AND _path IN ('s3://warehouse/staging/part-2.parquet', 's3://warehouse/staging/part-3.parquet', 's3://warehouse/staging/part-4.parquet', 's3://warehouse/staging/part-5.parquet', 's3://warehouse/staging/part-6.parquet', 's3://warehouse/staging/part-7.parquet')) ORDER BY occurrence, event_id",
+  "mixed_plan": "Expression (Project names)\n  Sorting (Sorting for ORDER BY)\n    Union\n      Expression ((Before ORDER BY + (Projection + (Change column names to column identifiers + (Conversion before UNION + (Project names + Projection))))))\n        Expression ((WHERE + Change column names to column identifiers))\n          ReadFromMergeTree (default.events)\n          Indexes:\n            PrimaryKey\n              Keys:\n                occurrence\n              Condition: and((occurrence in (-Inf, 249999]), (occurrence in [0, +Inf)))\n              Parts: 1/1\n              Granules: 31/123\n              Search Algorithm: binary search\n            Ranges: 1\n      Sorting\n        Expression ((Before ORDER BY + (Projection + (Change column names to column identifiers + (Project names + Projection)))))\n          Filter ((WHERE + Change column names to column identifiers))\n            ReadFromObjectStorage\n",
+  "mixed_match_counts": {
+    "hot": 48,
+    "pin": 96
+  },
+  "mixed_ranges": {
+    "hot": [
+      0,
+      250000
+    ],
+    "pin": [
+      250000,
+      1000000
+    ]
+  },
+  "rule": {
+    "rule": "title: url contains attack\nlogsource: {category: test}\ndetection:\n  selected: {url|contains: attack}\n  condition: selected\n",
+    "pipeline": "name: identity predicate\ntransformations:\n  - type: set_state\n    key: query_expression_template\n    val: '{query}'\n",
+    "predicate": "lowerUTF8(if(toTypeName(`url`) = 'Nullable(String)', CAST(`url`, if(toTypeName(`url`) = 'Nullable(String)', toTypeName(`url`), 'Nullable(String)')), toString(throwIf(NOT (toTypeName(`url`) = 'Nullable(String)'), 'RSigma: scalar source schema changed')))) LIKE '%attack%'",
+    "settings": {
+      "precise_float_parsing": "1"
+    },
+    "conversion_ns": 316254
+  },
+  "raw_url_admission": {
+    "status": "semantic_mismatch",
+    "expected_count": 144,
+    "observed_count": 96,
+    "missing": [
+      [
+        250004,
+        125002
+      ],
+      [
+        250005,
+        125002
+      ],
+      [
+        250009,
+        125004
+      ],
+      [
+        258196,
+        129098
+      ],
+      [
+        258197,
+        129098
+      ],
+      [
+        258201,
+        129100
+      ],
+      [
+        266388,
+        133194
+      ],
+      [
+        266389,
+        133194
+      ],
+      [
+        266393,
+        133196
+      ],
+      [
+        274580,
+        137290
+      ],
+      [
+        274581,
+        137290
+      ],
+      [
+        274585,
+        137292
+      ],
+      [
+        282772,
+        141386
+      ],
+      [
+        282773,
+        141386
+      ],
+      [
+        282777,
+        141388
+      ],
+      [
+        290964,
+        145482
+      ],
+      [
+        290965,
+        145482
+      ],
+      [
+        290969,
+        145484
+      ],
+      [
+        299156,
+        149578
+      ],
+      [
+        299157,
+        149578
+      ],
+      [
+        299161,
+        149580
+      ],
+      [
+        307348,
+        153674
+      ],
+      [
+        307349,
+        153674
+      ],
+      [
+        307353,
+        153676
+      ],
+      [
+        315540,
+        157770
+      ],
+      [
+        315541,
+        157770
+      ],
+      [
+        315545,
+        157772
+      ],
+      [
+        323732,
+        161866
+      ],
+      [
+        323733,
+        161866
+      ],
+      [
+        323737,
+        161868
+      ],
+      [
+        331924,
+        165962
+      ],
+      [
+        331925,
+        165962
+      ],
+      [
+        331929,
+        165964
+      ],
+      [
+        340116,
+        170058
+      ],
+      [
+        340117,
+        170058
+      ],
+      [
+        340121,
+        170060
+      ],
+      [
+        348308,
+        174154
+      ],
+      [
+        348309,
+        174154
+      ],
+      [
+        348313,
+        174156
+      ],
+      [
+        356500,
+        178250
+      ],
+      [
+        356501,
+        178250
+      ],
+      [
+        356505,
+        178252
+      ],
+      [
+        364692,
+        182346
+      ],
+      [
+        364693,
+        182346
+      ],
+      [
+        364697,
+        182348
+      ],
+      [
+        372884,
+        186442
+      ],
+      [
+        372885,
+        186442
+      ],
+      [
+        372889,
+        186444
+      ]
+    ],
+    "extra": [],
+    "actual": [
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        8196,
+        4098
+      ],
+      [
+        8197,
+        4098
+      ],
+      [
+        8201,
+        4100
+      ],
+      [
+        16388,
+        8194
+      ],
+      [
+        16389,
+        8194
+      ],
+      [
+        16393,
+        8196
+      ],
+      [
+        24580,
+        12290
+      ],
+      [
+        24581,
+        12290
+      ],
+      [
+        24585,
+        12292
+      ],
+      [
+        32772,
+        16386
+      ],
+      [
+        32773,
+        16386
+      ],
+      [
+        32777,
+        16388
+      ],
+      [
+        40964,
+        20482
+      ],
+      [
+        40965,
+        20482
+      ],
+      [
+        40969,
+        20484
+      ],
+      [
+        49156,
+        24578
+      ],
+      [
+        49157,
+        24578
+      ],
+      [
+        49161,
+        24580
+      ],
+      [
+        57348,
+        28674
+      ],
+      [
+        57349,
+        28674
+      ],
+      [
+        57353,
+        28676
+      ],
+      [
+        65540,
+        32770
+      ],
+      [
+        65541,
+        32770
+      ],
+      [
+        65545,
+        32772
+      ],
+      [
+        73732,
+        36866
+      ],
+      [
+        73733,
+        36866
+      ],
+      [
+        73737,
+        36868
+      ],
+      [
+        81924,
+        40962
+      ],
+      [
+        81925,
+        40962
+      ],
+      [
+        81929,
+        40964
+      ],
+      [
+        90116,
+        45058
+      ],
+      [
+        90117,
+        45058
+      ],
+      [
+        90121,
+        45060
+      ],
+      [
+        98308,
+        49154
+      ],
+      [
+        98309,
+        49154
+      ],
+      [
+        98313,
+        49156
+      ],
+      [
+        106500,
+        53250
+      ],
+      [
+        106501,
+        53250
+      ],
+      [
+        106505,
+        53252
+      ],
+      [
+        114692,
+        57346
+      ],
+      [
+        114693,
+        57346
+      ],
+      [
+        114697,
+        57348
+      ],
+      [
+        122884,
+        61442
+      ],
+      [
+        122885,
+        61442
+      ],
+      [
+        122889,
+        61444
+      ],
+      [
+        875004,
+        437502
+      ],
+      [
+        875005,
+        437502
+      ],
+      [
+        875009,
+        437504
+      ],
+      [
+        883196,
+        441598
+      ],
+      [
+        883197,
+        441598
+      ],
+      [
+        883201,
+        441600
+      ],
+      [
+        891388,
+        445694
+      ],
+      [
+        891389,
+        445694
+      ],
+      [
+        891393,
+        445696
+      ],
+      [
+        899580,
+        449790
+      ],
+      [
+        899581,
+        449790
+      ],
+      [
+        899585,
+        449792
+      ],
+      [
+        907772,
+        453886
+      ],
+      [
+        907773,
+        453886
+      ],
+      [
+        907777,
+        453888
+      ],
+      [
+        915964,
+        457982
+      ],
+      [
+        915965,
+        457982
+      ],
+      [
+        915969,
+        457984
+      ],
+      [
+        924156,
+        462078
+      ],
+      [
+        924157,
+        462078
+      ],
+      [
+        924161,
+        462080
+      ],
+      [
+        932348,
+        466174
+      ],
+      [
+        932349,
+        466174
+      ],
+      [
+        932353,
+        466176
+      ],
+      [
+        940540,
+        470270
+      ],
+      [
+        940541,
+        470270
+      ],
+      [
+        940545,
+        470272
+      ],
+      [
+        948732,
+        474366
+      ],
+      [
+        948733,
+        474366
+      ],
+      [
+        948737,
+        474368
+      ],
+      [
+        956924,
+        478462
+      ],
+      [
+        956925,
+        478462
+      ],
+      [
+        956929,
+        478464
+      ],
+      [
+        965116,
+        482558
+      ],
+      [
+        965117,
+        482558
+      ],
+      [
+        965121,
+        482560
+      ],
+      [
+        973308,
+        486654
+      ],
+      [
+        973309,
+        486654
+      ],
+      [
+        973313,
+        486656
+      ],
+      [
+        981500,
+        490750
+      ],
+      [
+        981501,
+        490750
+      ],
+      [
+        981505,
+        490752
+      ],
+      [
+        989692,
+        494846
+      ],
+      [
+        989693,
+        494846
+      ],
+      [
+        989697,
+        494848
+      ],
+      [
+        997884,
+        498942
+      ],
+      [
+        997885,
+        498942
+      ],
+      [
+        997889,
+        498944
+      ]
+    ]
+  },
+  "pysigma_ch_timed_column": "url_folded",
+  "pysigma_generated": {
+    "pysigma_ch": "SELECT * FROM events WHERE url ILIKE '%attack%'",
+    "pysigma_esql": "from rsigma-bench metadata _id, _index, _version | where url like \"*attack*\"",
+    "pysigma_ch_folded": "SELECT * FROM events WHERE url_folded ILIKE '%attack%'"
+  },
+  "pysigma_scoped": {
+    "pysigma_ch": "SELECT occurrence, event_id FROM (SELECT * FROM events WHERE url ILIKE '%attack%') WHERE site = 'paris' AND ts_ms >= 1000 AND ts_ms < 2000 ORDER BY occurrence, event_id",
+    "pysigma_ch_folded": "SELECT occurrence, event_id FROM (SELECT * FROM events WHERE url_folded ILIKE '%attack%') WHERE site = 'paris' AND ts_ms >= 1000 AND ts_ms < 2000 ORDER BY occurrence, event_id",
+    "pysigma_esql": "from rsigma-bench metadata _id, _index, _version | where url like \"*attack*\" | WHERE site == \"paris\" AND ts_ms >= 1000 AND ts_ms < 2000 | KEEP occurrence, event_id | SORT occurrence, event_id | LIMIT 1000"
+  },
+  "settings": {
+    "precise_float_parsing": "1",
+    "iceberg_snapshot_id": "8965916318098927782"
+  },
+  "engines": {
+    "image": "altinity/clickhouse-server@sha256:aec9534624af9142abe87aab1b51ff5bcca9e74ca3b7e58fead2c1ec5e157cdf",
+    "memory_bytes": 4294967296,
+    "cpus": 2,
+    "network": "rsigma-perf-5b9b68602797",
+    "version": "26.6.8.20004.altinityantalya\n",
+    "elasticsearch_image": "docker.elastic.co/elasticsearch/elasticsearch@sha256:79b4f1de4c15e6eca824723086a51e5934406d614d410cc11be77748cafac537",
+    "elasticsearch": {
+      "name": "964c9da7103e",
+      "cluster_name": "docker-cluster",
+      "cluster_uuid": "hwLMdWO2SPSx3FRAjuD40A",
+      "version": {
+        "number": "9.5.6",
+        "build_flavor": "default",
+        "build_type": "docker",
+        "build_hash": "fd1e8011342a0988e432b999cea4bf884ca120ed",
+        "build_date": "2026-10-28T22:37:54.387301573Z",
+        "build_snapshot": false,
+        "lucene_version": "10.5.2",
+        "minimum_wire_compatibility_version": "8.19.0",
+        "minimum_index_compatibility_version": "8.0.0"
+      },
+      "tagline": "You Know, for Search"
+    },
+    "es_heap_bytes": 2147483648,
+    "es_memory_bytes": 4294967296,
+    "es_cpus": 2,
+    "es_observed_limits": {
+      "Memory": 4294967296,
+      "MemorySwap": 4294967296,
+      "NanoCpus": 2000000000
+    }
+  },
+  "session": "B",
+  "revision": "b4306ad219576eca57cc792d6ca7d4653232a1f2",
+  "workflow": {
+    "repository": "f1b0-gh/socathlon",
+    "sha": "81b1902e9b16d816bca567669b49eb260e6827f4",
+    "run_id": "46290512796",
+    "attempt": "1"
+  },
+  "median_ms": {
+    "hot": 34.4402415,
+    "index": 35.1057835,
+    "lucene": 52.471831,
+    "mixed": 54.2048555,
+    "pysigma_ch": 20.870251,
+    "pysigma_esql": 65.284306,
+    "scan": 54.81607
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "host-attack": {
+    "conversion_ns": 429556,
+    "pipeline": "name: identity predicate\ntransformations:\n  - type: set_state\n    key: query_expression_template\n    val: '{query}'\n",
+    "predicate": "lowerUTF8(if(toTypeName(`host`) = 'Nullable(String)', CAST(`host`, if(toTypeName(`host`) = 'Nullable(String)', toTypeName(`host`), 'Nullable(String)')), toString(throwIf(NOT (toTypeName(`host`) = 'Nullable(String)'), 'RSigma: scalar source schema changed')))) LIKE '%attack%'",
+    "rule": "title: host contains attack\nlogsource: {category: test}\ndetection:\n  selected: {host|contains: attack}\n  condition: selected\n",
+    "settings": {
+      "precise_float_parsing": "1"
+    }
+  },
+  "host-beacon": {
+    "conversion_ns": 304887,
+    "pipeline": "name: identity predicate\ntransformations:\n  - type: set_state\n    key: query_expression_template\n    val: '{query}'\n",
+    "predicate": "lowerUTF8(if(toTypeName(`host`) = 'Nullable(String)', CAST(`host`, if(toTypeName(`host`) = 'Nullable(String)', toTypeName(`host`), 'Nullable(String)')), toString(throwIf(NOT (toTypeName(`host`) = 'Nullable(String)'), 'RSigma: scalar source schema changed')))) LIKE '%beacon%'",
+    "rule": "title: host contains beacon\nlogsource: {category: test}\ndetection:\n  selected: {host|contains: beacon}\n  condition: selected\n",
+    "settings": {
+      "precise_float_parsing": "1"
+    }
+  },
+  "url-attack": {
+    "conversion_ns": 249342,
+    "pipeline": "name: identity predicate\ntransformations:\n  - type: set_state\n    key: query_expression_template\n    val: '{query}'\n",
+    "predicate": "lowerUTF8(if(toTypeName(`url`) = 'Nullable(String)', CAST(`url`, if(toTypeName(`url`) = 'Nullable(String)', toTypeName(`url`), 'Nullable(String)')), toString(throwIf(NOT (toTypeName(`url`) = 'Nullable(String)'), 'RSigma: scalar source schema changed')))) LIKE '%attack%'",
+    "rule": "title: url contains attack\nlogsource: {category: test}\ndetection:\n  selected: {url|contains: attack}\n  condition: selected\n",
+    "settings": {
+      "precise_float_parsing": "1"
+    }
+  },
+  "url-beacon": {
+    "conversion_ns": 248118,
+    "pipeline": "name: identity predicate\ntransformations:\n  - type: set_state\n    key: query_expression_template\n    val: '{query}'\n",
+    "predicate": "lowerUTF8(if(toTypeName(`url`) = 'Nullable(String)', CAST(`url`, if(toTypeName(`url`) = 'Nullable(String)', toTypeName(`url`), 'Nullable(String)')), toString(throwIf(NOT (toTypeName(`url`) = 'Nullable(String)'), 'RSigma: scalar source schema changed')))) LIKE '%beacon%'",
+    "rule": "title: url contains beacon\nlogsource: {category: test}\ndetection:\n  selected: {url|contains: beacon}\n  condition: selected\n",
+    "settings": {
+      "precise_float_parsing": "1"
+    }
+  }
+}

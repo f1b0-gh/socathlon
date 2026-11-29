@@ -1,0 +1,36 @@
+{
+  "field_ids": {
+    "event_id": 2,
+    "host": 5,
+    "occurrence": 1,
+    "site": 3,
+    "ts_ms": 4,
+    "url": 6
+  },
+  "metadata_location": "s3://warehouse/logs/guard_events/metadata/00001-4d8ec32c-c5ed-4058-b192-05f431058c51.metadata.json",
+  "paths": {
+    "part-0.parquet": "s3://warehouse/staging/part-0.parquet",
+    "part-1.parquet": "s3://warehouse/staging/part-1.parquet",
+    "part-2.parquet": "s3://warehouse/staging/part-2.parquet",
+    "part-3.parquet": "s3://warehouse/staging/part-3.parquet",
+    "part-4.parquet": "s3://warehouse/staging/part-4.parquet",
+    "part-5.parquet": "s3://warehouse/staging/part-5.parquet",
+    "part-6.parquet": "s3://warehouse/staging/part-6.parquet",
+    "part-7.parquet": "s3://warehouse/staging/part-7.parquet"
+  },
+  "schema": {
+    "event_id": "Nullable(Int64)",
+    "host": "Nullable(String)",
+    "occurrence": "Nullable(Int64)",
+    "site": "Nullable(String)",
+    "ts_ms": "Nullable(Int64)",
+    "url": "Nullable(String)"
+  },
+  "schema_id": 0,
+  "sequence_number": 1,
+  "settings": {
+    "iceberg_snapshot_id": "1380539507111638786"
+  },
+  "snapshot_id": 1380539507111638786,
+  "table_uuid": "4047eee2-4104-49a7-b53b-f03c7e3e471f"
+}

@@ -1,0 +1,69 @@
+{
+  "plan": {
+    "layout": "time256k",
+    "profile": "campaign",
+    "revision": "9208140fde87a0a517d2cab7d792a8af29bcbda2",
+    "rows": 1000000,
+    "samples": 7,
+    "sessions": 2,
+    "warmups": 2,
+    "workload": "rsigma-aggregate"
+  },
+  "session_medians_ms": [
+    {
+      "contains": {
+        "catalogue": 26.781574,
+        "hot": 12.801033,
+        "pin": 16.632297,
+        "pysigma_ch": 16.948624,
+        "pysigma_esql": 14.201644,
+        "pysigma_lucene": 5.311635
+      },
+      "count": {
+        "catalogue": 38.973393,
+        "hot": 28.630631,
+        "pin": 31.845288,
+        "pysigma_esql": 57.667786
+      },
+      "distinct_exact": {
+        "catalogue": 37.190185,
+        "hot": 24.120463,
+        "pin": 29.456787
+      },
+      "distinct_hll": {
+        "catalogue": 40.163537,
+        "hot": 29.594004,
+        "pin": 30.824188,
+        "pysigma_esql": 57.591321
+      }
+    },
+    {
+      "contains": {
+        "catalogue": 30.473971,
+        "hot": 12.880452,
+        "pin": 19.743761,
+        "pysigma_ch": 23.024788,
+        "pysigma_esql": 16.085134,
+        "pysigma_lucene": 6.084084
+      },
+      "count": {
+        "catalogue": 41.942064,
+        "hot": 28.338781,
+        "pin": 31.652608,
+        "pysigma_esql": 65.915092
+      },
+      "distinct_exact": {
+        "catalogue": 37.943605,
+        "hot": 24.04692,
+        "pin": 30.165946
+      },
+      "distinct_hll": {
+        "catalogue": 38.552977,
+        "hot": 29.663745,
+        "pin": 27.577624,
+        "pysigma_esql": 55.533259
+      }
+    }
+  ],
+  "state": "complete"
+}

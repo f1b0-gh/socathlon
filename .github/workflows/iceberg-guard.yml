@@ -1,0 +1,107 @@
+name: Iceberg wildcard guard
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RSIGMA_REVISION: f7b44307a84376937a08784f758dd9c7eb16a53f
+
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          version: 0.11.17
+          enable-cache: false
+      - name: Fetch public RSigma sources
+        shell: bash
+        run: |
+          git init -q "$RUNNER_TEMP/rsigma"
+          cd "$RUNNER_TEMP/rsigma"
+          git fetch --depth 1 --no-tags https://github.com/f1b0-gh/rsigma-antalya.git "$RSIGMA_REVISION"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$RSIGMA_REVISION"
+          python3 scripts/upstream.py prepare
+      - name: Build release converter and guard
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/rsigma"
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/guard-target"
+          cargo build --locked --release --manifest-path tests/performance/Cargo.toml
+          cargo build --locked --release --manifest-path experimental/iceberg-wildcard/Cargo.toml
+          install -m 755 "$CARGO_TARGET_DIR/release/rsigma-performance" "$RUNNER_TEMP/rsigma-performance"
+          install -m 755 "$CARGO_TARGET_DIR/release/iceberg-wildcard" "$RUNNER_TEMP/iceberg-wildcard"
+          cargo clean --manifest-path experimental/iceberg-wildcard/Cargo.toml
+      - name: Install pinned Python runtime
+        shell: bash
+        run: |
+          uv venv --python "$(cat .python-version)" "$RUNNER_TEMP/runtime"
+          uv pip sync --python "$RUNNER_TEMP/runtime/bin/python" --require-hashes --only-binary :all: \
+            --default-index https://pypi.org/simple "$RUNNER_TEMP/rsigma/tests/performance/requirements.txt" \
+            scripts/arrow-requirements.txt
+          uv pip check --python "$RUNNER_TEMP/runtime/bin/python"
+          "$RUNNER_TEMP/runtime/bin/python" -m unittest discover -s experiments -p iceberg_guard_test.py -v
+      - name: Run two fresh paired sessions
+        shell: bash
+        run: |
+          "$RUNNER_TEMP/runtime/bin/python" -u experiments/iceberg_guard_bench.py \
+            --rsigma "$RUNNER_TEMP/rsigma" --converter "$RUNNER_TEMP/rsigma-performance" \
+            --guard "$RUNNER_TEMP/iceberg-wildcard" --output "$RUNNER_TEMP/evidence"
+          cat "$RUNNER_TEMP/evidence/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain measurements and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: iceberg-guard-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/evidence/corpus.json
+            ${{ runner.temp }}/evidence/environment.json
+            ${{ runner.temp }}/evidence/summary.json
+            ${{ runner.temp }}/evidence/session-*/engine.json
+            ${{ runner.temp }}/evidence/session-*/snapshot.json
+            ${{ runner.temp }}/evidence/session-*/plans.json
+            ${{ runner.temp }}/evidence/session-*/rules.json
+            ${{ runner.temp }}/evidence/session-*/preparation.json
+            ${{ runner.temp }}/evidence/session-*/samples.jsonl
+            ${{ runner.temp }}/evidence/session-*/samples-with-counters.json
+            ${{ runner.temp }}/evidence/session-*/mismatch.json
+            ${{ runner.temp }}/evidence/session-*/summary.json
+            ${{ runner.temp }}/evidence/summary.md
+          if-no-files-found: warn
+          retention-days: 14
+
+  runner:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: f1b0-gh/rsigma-antalya
+          ref: ${{ env.RSIGMA_REVISION }}
+          path: candidate
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          version: 0.11.17
+          enable-cache: false
+      - name: Reconstruct the pinned compiler
+        run: cd candidate && python3 scripts/upstream.py prepare
+      - name: Verify full runner finding identities on a protected snapshot
+        shell: bash
+        run: |
+          uv venv --python /usr/bin/python3.12 "$RUNNER_TEMP/runner-venv"
+          uv pip install --only-binary :all: --python "$RUNNER_TEMP/runner-venv/bin/python" \
+            'pyiceberg[pyarrow]==0.10.0' 'pyarrow==20.0.0' 'boto3==1.44.13'
+          "$RUNNER_TEMP/runner-venv/bin/python" experiments/iceberg_guard_runner_ci.py \
+            --repo candidate --work "$RUNNER_TEMP/runner-qualification"

@@ -1,0 +1,78 @@
+name: SOCathlon substring and regex comparisons
+on:
+  workflow_dispatch:
+  push:
+    branches: [bench/substring-qualification]
+permissions:
+  contents: read
+env:
+  RSIGMA_REVISION: b4306ad219576eca57cc792d6ca7d4653232a1f2
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        session: [A, B]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          version: 0.11.17
+          enable-cache: false
+      - name: Fetch public RSigma sources
+        shell: bash
+        run: |
+          git init -q "$RUNNER_TEMP/rsigma"
+          cd "$RUNNER_TEMP/rsigma"
+          git fetch --depth 1 --no-tags https://github.com/f1b0-gh/rsigma-antalya.git "$RSIGMA_REVISION"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$RSIGMA_REVISION"
+          python3 scripts/upstream.py prepare
+      - name: Build release converter and guard
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/rsigma"
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/guard-target"
+          cargo build --locked --release --manifest-path tests/performance/Cargo.toml
+          cargo build --locked --release --manifest-path experimental/iceberg-wildcard/Cargo.toml
+          install -m 755 "$CARGO_TARGET_DIR/release/rsigma-performance" "$RUNNER_TEMP/rsigma-performance"
+          install -m 755 "$CARGO_TARGET_DIR/release/iceberg-wildcard" "$RUNNER_TEMP/iceberg-wildcard"
+          cargo clean --manifest-path experimental/iceberg-wildcard/Cargo.toml
+      - name: Install pinned Python runtime
+        id: runtime
+        shell: bash
+        run: |
+          uv venv --python "$(cat .python-version)" "$RUNNER_TEMP/runtime"
+          uv pip sync --python "$RUNNER_TEMP/runtime/bin/python" --require-hashes --only-binary :all: \
+            --default-index https://pypi.org/simple "$RUNNER_TEMP/rsigma/tests/performance/requirements.txt" \
+            scripts/arrow-requirements.txt
+          uv pip check --python "$RUNNER_TEMP/runtime/bin/python"
+      - name: Measure broad
+        if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
+        run: |
+          "$RUNNER_TEMP/runtime/bin/python" -u experiments/search_campaign.py broad \
+            --rsigma "$RUNNER_TEMP/rsigma" --converter "$RUNNER_TEMP/rsigma-performance" \
+            --guard "$RUNNER_TEMP/iceberg-wildcard" --output "$RUNNER_TEMP/evidence" --session "${{ matrix.session }}"
+      - name: Measure url
+        if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
+        run: |
+          "$RUNNER_TEMP/runtime/bin/python" -u experiments/search_campaign.py url \
+            --rsigma "$RUNNER_TEMP/rsigma" --converter "$RUNNER_TEMP/rsigma-performance" \
+            --guard "$RUNNER_TEMP/iceberg-wildcard" --output "$RUNNER_TEMP/evidence" --session "${{ matrix.session }}"
+      - name: Measure regex
+        if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
+        run: |
+          "$RUNNER_TEMP/runtime/bin/python" -u experiments/search_campaign.py regex \
+            --rsigma "$RUNNER_TEMP/rsigma" --converter "$RUNNER_TEMP/rsigma-performance" \
+            --guard "$RUNNER_TEMP/iceberg-wildcard" --output "$RUNNER_TEMP/evidence" --session "${{ matrix.session }}"
+      - name: Retain verified measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: search-${{ matrix.session }}
+          path: ${{ runner.temp }}/evidence/*.json
+          if-no-files-found: warn

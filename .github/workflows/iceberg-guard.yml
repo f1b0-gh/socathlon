@@ -1,18 +1,13 @@
 name: Iceberg wildcard guard
 
 on:
-  push:
-    branches: [bench/iceberg-wildcard-guard]
-    paths:
-      - .github/workflows/iceberg-guard.yml
-      - experiments/iceberg_guard_*
   workflow_dispatch:
 
 permissions:
   contents: read
 
 env:
-  RSIGMA_REVISION: 11bfdbd19116c4648d806abb45252d59cc9faa84
+  RSIGMA_REVISION: f7b44307a84376937a08784f758dd9c7eb16a53f
 
 jobs:
   paired:

@@ -162,6 +162,12 @@ def main():
                 engines=services.metadata,
                 session=args.session,
                 revision=os.environ["RSIGMA_REVISION"],
+                workflow={
+                    "repository": os.environ["GITHUB_REPOSITORY"],
+                    "sha": os.environ["GITHUB_SHA"],
+                    "run_id": os.environ["GITHUB_RUN_ID"],
+                    "attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                },
             )
     groups = {}
     for name in sorted({s["route"] for s in result["samples"]}):

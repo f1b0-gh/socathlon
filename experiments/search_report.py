@@ -32,12 +32,41 @@ def compare(report, baseline, candidate):
     }
 
 
-def campaign(artifacts):
+def route_medians(run, routes):
+    if {s["route"] for s in run["samples"]} != set(routes):
+        raise ValueError("Search artifact has missing or unexpected routes")
+    medians = {
+        route: median(s["wall_ns"] for s in trials(run, route)) / 1e6
+        for route in routes
+    }
+    if medians != run["median_ms"]:
+        raise ValueError("Search samples disagree with recorded medians")
+    return medians
+
+
+def campaign_identity(run, allow_legacy):
+    workflow = run.get("workflow")
+    if workflow is None and allow_legacy:
+        return (run["revision"],)
+    keys = ("repository", "sha", "run_id", "attempt")
+    if not isinstance(workflow, dict) or any(not workflow.get(k) for k in keys):
+        raise ValueError("Missing workflow identity in search artifact")
+    return (run["revision"], *(workflow[k] for k in keys))
+
+
+def campaign(artifacts, *, allow_legacy=False):
     output = {}
-    for cohort, control, candidate, identity in (
-        ("broad", "hot", "projection", "input_sha256"),
-        ("url", "scan", "index", "files"),
-        ("regex", "exact", "guard", "source_hash"),
+    origins = set()
+    for cohort, control, candidate, references, identity in (
+        (
+            "broad",
+            "hot",
+            "projection",
+            ("pin", "pysigma_ch", "pysigma_esql", "pysigma_lucene"),
+            "input_sha256",
+        ),
+        ("url", "scan", "index", ("lucene",), "files"),
+        ("regex", "exact", "guard", ("lucene",), "source_hash"),
     ):
         runs = [
             json.loads(
@@ -45,16 +74,22 @@ def campaign(artifacts):
             )
             for session in ("A", "B")
         ]
+        origins.update(campaign_identity(run, allow_legacy) for run in runs)
+        if len(origins) != 1:
+            raise ValueError(
+                "Search artifacts belong to different revisions or workflow runs"
+            )
         first, second = runs
-        if (
-            [r["session"] for r in runs] != ["A", "B"]
-            or first["revision"] != second["revision"]
-            or first[identity] != second[identity]
-        ):
+        if [r["session"] for r in runs] != ["A", "B"] or first[identity] != second[
+            identity
+        ]:
             raise ValueError(f"{cohort} sessions differ in source or revision")
+        routes = (control, candidate, *references)
         comparisons = {}
         for run in runs:
+            medians = route_medians(run, routes)
             comparison = compare(run, control, candidate)
+            comparison["median_ms"] = medians
             if cohort == "regex":
                 exact, guarded = trials(run, control), trials(run, candidate)
                 prunes = all(
@@ -77,11 +112,23 @@ def campaign(artifacts):
                     and all(s["read_rows"] == 1_000_000 for s in trials(run, control))
                 )
             comparisons[run["session"]] = comparison
-        output[cohort] = comparisons
+        output[cohort] = {
+            "sessions": comparisons,
+            "median_ranges_ms": {
+                route: sorted(s["median_ms"][route] for s in comparisons.values())
+                for route in routes
+            },
+        }
     return output
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("artifacts", type=Path)
-    print(json.dumps(campaign(cli.parse_args().artifacts), indent=2))
+    cli.add_argument(
+        "--legacy",
+        action="store_true",
+        help="Read early artifacts that lack an embedded GitHub workflow identity",
+    )
+    args = cli.parse_args()
+    print(json.dumps(campaign(args.artifacts, allow_legacy=args.legacy), indent=2))

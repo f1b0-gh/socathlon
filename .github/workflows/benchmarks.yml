@@ -29,6 +29,7 @@ jobs:
           version: 0.11.17
           enable-cache: false
       - run: uv run --locked python -m unittest discover -s tests -v
+      - run: python3 -m unittest discover -s experiments -p '*_test.py' -v
       - run: uv run --locked python scripts/bench.py plan --profile campaign
 
   runtime:

@@ -1,0 +1,20 @@
+title: Selected test events
+id: 58bf473d-c921-435a-997d-51438dd0a3dc
+name: selected
+logsource:
+  category: test
+detection:
+  selection:
+    E: attack
+  condition: selection
+---
+title: Two selected events for a user in a fixed ten-second bucket
+id: 2f0a6dd8-3e2f-4cb6-9957-a420b69272f4
+correlation:
+  type: event_count
+  rules: [selected]
+  group-by: [User]
+  timespan: 10s
+  window: tumbling
+  condition:
+    gte: 2

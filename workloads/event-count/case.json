@@ -1,0 +1,22 @@
+{
+  "rule_id": "2f0a6dd8-3e2f-4cb6-9957-a420b69272f4",
+  "tenant": "a",
+  "bucket_origin_unix_ms": 0,
+  "range_start_unix_ms": 0,
+  "range_end_exclusive_unix_ms": 20000,
+  "events": [
+    {"event_id": "e01", "ts_unix_ms": 9999,  "tenant": "a", "User": "alice", "E": "attack"},
+    {"event_id": "e02", "ts_unix_ms": 10000, "tenant": "a", "User": "alice", "E": "attack"},
+    {"event_id": "e03", "ts_unix_ms": 10001, "tenant": "a", "User": "alice", "E": "attack"},
+    {"event_id": "e05", "ts_unix_ms": 10000, "tenant": "a", "User": "bob",   "E": "attack"},
+    {"event_id": "e04", "ts_unix_ms": 10000, "tenant": "a", "User": "bob",   "E": "attack"},
+    {"event_id": "e06", "ts_unix_ms": 9999,  "tenant": "b", "User": "alice", "E": "attack"},
+    {"event_id": "e07", "ts_unix_ms": 10002, "tenant": "a", "User": "bob",   "E": "ok"},
+    {"event_id": "e08", "ts_unix_ms": 20000, "tenant": "a", "User": "alice", "E": "attack"},
+    {"event_id": "e09", "ts_unix_ms": 20001, "tenant": "a", "User": "alice", "E": "attack"}
+  ],
+  "expected_findings": [
+    {"User": "alice", "bucket_start_unix_ms": 10000, "count": 2, "ordered_event_ids": ["e02", "e03"]},
+    {"User": "bob",   "bucket_start_unix_ms": 10000, "count": 2, "ordered_event_ids": ["e04", "e05"]}
+  ]
+}

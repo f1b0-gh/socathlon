@@ -47,7 +47,7 @@ Archive the evidence and check its hashes before removing the specific run direc
 
 ## GitHub Actions
 
-Pull requests and pushes to `main` run reference checks and print the campaign plan. After the workflow is on `main`, a maintainer can choose the mode under **Actions → SOCathlon → Run workflow**.
+Pull requests and pushes to `main` run reference checks and print the campaign plan. A maintainer can choose the mode under **Actions → SOCathlon → Run workflow**.
 
 | Manual mode | Inputs | What the hosted runner does |
 |---|---|---|

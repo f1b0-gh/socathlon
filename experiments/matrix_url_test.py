@@ -6,9 +6,33 @@ from contextlib import closing
 
 from iceberg_guard_fixture import event, hits
 from matrix_url import PART_SIZE, PARTS, SPLIT, mixed_queries, refusal
+from search_substrings import elastic_document, elastic_url_bodies
 
 
 class UrlMatrixTests(unittest.TestCase):
+    def test_wildcard_keeps_raw_values_and_folds_kelvin_sign(self):
+        for raw, folded in [("/ATTACK", "/attack"), ("", ""), (None, None)]:
+            doc = elastic_document({"url": raw})
+            self.assertEqual(doc, {"url": raw, "url_wildcard": folded})
+
+    def test_keyword_and_wildcard_differ_only_in_the_predicate(self):
+        generated = {"query_string": {"query": "url:*attack*"}}
+        keyword, wildcard = elastic_url_bodies(generated)
+        self.assertEqual(keyword["query"]["bool"]["filter"].pop(0), generated)
+        self.assertEqual(
+            wildcard["query"]["bool"]["filter"].pop(0),
+            {"wildcard": {"url_wildcard": {"value": "*attack*"}}},
+        )
+        self.assertEqual(keyword, wildcard)
+        self.assertEqual(keyword["sort"], ["occurrence", "event_id"])
+        self.assertEqual(
+            keyword["query"]["bool"]["filter"],
+            [
+                {"term": {"site": "paris"}},
+                {"range": {"ts_ms": {"gte": 1000, "lt": 2000}}},
+            ],
+        )
+
     def test_mixed_returns_both_disjoint_ordered_occurrence_sets(self):
         paths = {
             f"part-{p}.parquet": f"s3://warehouse/staging/part-{p}.parquet"

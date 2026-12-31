@@ -2,7 +2,7 @@
 
 A result answers one analyst question on one immutable corpus. Compare routes only when they return the same answer under the same clock, scope and resource budget. Publish one row per contract, route, dataset and session. There is no combined score.
 
-The [substring and regex comparison](search-comparison.md) and [direct Iceberg file-guard benchmark](iceberg-guard.md) document search-specific fixtures, clocks and admission checks.
+The [substring and regex comparison](search-comparison.md) and [direct Iceberg file-guard benchmark](iceberg-guard.md) document search-specific fixtures, clocks and admission checks. The [archive](evidence.md) lists which measurements can be checked offline. RSigma supplies the aggregate harness and converters under the same GitHub owner as SOCathlon. An independent expected answer checks semantics. It does not establish independent replication.
 
 ## Workloads and admission
 
@@ -13,7 +13,9 @@ The [substring and regex comparison](search-comparison.md) and [direct Iceberg f
 | Retrospective IOC search | For a site in a half-open interval, return the complete multiset of event, indicator and view triples. A hit in two fields counts twice. | The control uses case-insensitive ASCII whole-field globs, overlapping indicators, a null field, another site and an upper-bound event. Compare sorted triples with multiplicity. | Reference fixture. Target routes are local PostgreSQL with pg_wildcard, PostgreSQL FDW to Antalya, native Antalya and Elasticsearch wildcard fields. |
 | Alert triage | Return a site's host timeline within 15 minutes either side of an alert. Project timestamp, event ID and kind. Order by timestamp then event ID. | A timestamp tie crosses a two-row page. Check both pages, the included lower and excluded upper endpoints, host and site. A cursor must retain all rows from the same immutable view. | Reference fixture. Hot store and direct Iceberg replay can enter once readers return complete pages. |
 
-The three hand-labelled [fixtures](../workloads/) are semantic controls. The executable aggregate baseline uses its own pinned generator. For IOC scale-up, the published pg_wildcard corpus has one million documents and 1,000 patterns. Freeze its generator revision, chosen seed and expected triples before adding site/time filters or admitting it to a new comparison. Publish both shared- and unrelated-literal variants. [pg_wildcard protocol](https://github.com/f1b0-gh/pg_wildcard/blob/c172085ba2cc7cdf3e463e557836934462ac5a8e/tests/benchmarks/README.md#current-requalification)
+The three hand-labelled [fixtures](../workloads/) are Python controls. The executable aggregate baseline uses its own pinned generator. The [matrix distinct check](search-comparison.md#approximate-distinct-accuracy) separates regression against pinned engine estimates from error against the fixture’s exact cardinality.
+
+The measured URL search checks one literal. A complete IOC sweep must also preserve overlapping indicators and matches in multiple fields. The separate [pg_wildcard study](https://github.com/f1b0-gh/pg_wildcard/blob/c172085ba2cc7cdf3e463e557836934462ac5a8e/tests/benchmarks/README.md#current-requalification) used one million documents and 1,000 patterns. Its timings do not cover SOCathlon’s site and time filters. For a scaled comparison, freeze the generator revision, seed, distinct values per field and expected triples after applying those filters. Publish both shared- and unrelated-literal variants.
 
 ## Inputs and physical preparation
 

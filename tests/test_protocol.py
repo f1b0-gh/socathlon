@@ -78,6 +78,13 @@ class ProtocolTests(unittest.TestCase):
         public = bench.public_medians(EngineReport.model_validate(sample_report))
         self.assertEqual(public[0]["count"]["hot"], 0.000001)
         self.assertNotIn("private-engine-text", json.dumps(public))
+        profiles["count"]["executions"][0]["query_id"] = "private-query-id"
+        samples = bench.public_samples(EngineReport.model_validate(sample_report))
+        self.assertEqual(samples[0]["count"][0], {
+            "route": "hot", "iteration": 0, "warmup": True, "wall_ns": 1,
+        })
+        self.assertEqual(samples[0]["count"][1]["warmup"], False)
+        self.assertNotIn("private", json.dumps(samples))
         rows = profiles["count"]["executions"]
         rows[-1] = rows[0]
         with self.assertRaisesRegex(ValueError, "duplicate"):

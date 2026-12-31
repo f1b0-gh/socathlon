@@ -4,7 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
-from search_report import campaign_identity, route_medians
+from matrix_counts import EXACT_DISTINCT
+from search_report import campaign_identity, route_medians, trials, wildcard_routes
 
 COUNT_ROUTES = {
     "broad": ("hot", "cold", "mixed", "projected", "pysigma_ch", "esql", "lucene"),
@@ -29,6 +30,26 @@ COHORTS = {
 }
 
 
+def estimate_errors(run):
+    """Score observations against the fixture, independent of engine regression pins."""
+    if run["oracles"]["distinct_exact"] != [[100_000_000, "many", EXACT_DISTINCT]]:
+        raise ValueError("Unexpected exact distinct fixture")
+    errors = {}
+    for tier in COUNT_ROUTES["distinct_approx"]:
+        route = f"distinct_approx_{tier}"
+        values = [s.get("observed_estimate") for s in trials(run, route)]
+        if any(type(n) is not int or n < 0 for n in values) or len(set(values)) != 1:
+            raise ValueError(f"Missing, invalid or inconsistent estimates for {route}")
+        error = values[0] - EXACT_DISTINCT
+        errors[route] = {
+            "exact": EXACT_DISTINCT,
+            "estimate": values[0],
+            "error": error,
+            "error_pct": 100 * error / EXACT_DISTINCT,
+        }
+    return errors
+
+
 def summarize(artifacts):
     origin = None
     output = {}
@@ -45,6 +66,8 @@ def summarize(artifacts):
             if not set(refused) <= optional or not all(refused.values()):
                 raise ValueError(f"Invalid refusal in {path}")
             routes = required | (optional - set(refused))
+            if cohort == "matrix_url":
+                routes |= wildcard_routes(run)
             medians = route_medians(run, routes)
             sessions[label] = (run, medians, refused)
         a, b = sessions.values()
@@ -55,6 +78,10 @@ def summarize(artifacts):
             "sessions": {k: v[1] for k, v in sessions.items()},
             "unsupported": {r: {k: v[2][r] for k, v in sessions.items()} for r in a[2]},
         }
+        if cohort == "matrix_counts":
+            output[cohort]["estimate_errors"] = {
+                label: estimate_errors(run) for label, (run, _, _) in sessions.items()
+            }
     return output
 
 

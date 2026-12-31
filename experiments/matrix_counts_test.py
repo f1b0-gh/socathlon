@@ -1,9 +1,23 @@
 import unittest
 
-from matrix_counts import COLD, HOT, check_counters, check_coverage
+from matrix_counts import COLD, HOT, check_counters, check_coverage, check_estimate
+from search_campaign import Outcome, measure
 
 
 class MixedCountsTests(unittest.TestCase):
+    def test_pinned_estimate_records_error_and_rejects_a_different_group(self):
+        exact = [(100_000_000, "many", 500_000)]
+        observed = [(100_000_000, "many", 500_412)]
+        routes = {"rsigma_ch": lambda: Outcome(observed)}
+        samples = measure(routes, exact, "A", check_result=check_estimate)
+        self.assertEqual(len(samples), 14)
+        for sample in samples:
+            self.assertEqual(sample["observed_estimate"], 500_412)
+            self.assertEqual(sample["estimate_error"], 412)
+        observed[0] = (100_000_000, "other", 500_412)
+        with self.assertRaises(ValueError):
+            measure(routes, exact, "A", check_result=check_estimate)
+
     def test_disjoint_complete_source_ids(self):
         self.assertEqual(set(HOT) | set(COLD), set(range(8)))
         self.assertFalse(set(HOT) & set(COLD))

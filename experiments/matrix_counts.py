@@ -20,8 +20,10 @@ INPUTS = {
     "base": "473ce6101153c14100d8c6c22ed8f09cb96bb86d81043b62b48ec29af3ec3497",
     "wide": "b0460fda8f36e276f7dedf8e8a99e184d7bd7d5022e7e8c8ca54a568908ec3c0",
 }
-# Returned by the aligned distinct control on the pinned versions, for 500k IDs.
-ESTIMATES = {"rsigma_ch": 500_412, "pysigma_esql": 503_015}
+# wide_event sets Value = id. Every eight rows have four selected, unique IDs.
+EXACT_DISTINCT = ROWS // len(ALL) * len(MATCHES)
+# Engine-specific regression checks only. The report scores against EXACT_DISTINCT.
+PINNED_ESTIMATES = {"rsigma_ch": 500_412, "pysigma_esql": 503_015}
 
 
 def wide_event(index):
@@ -260,6 +262,13 @@ def check_counters(samples):
             verify(sample["read_rows"], 8 if tier == "projected" else ROWS)
 
 
+def check_estimate(engine, actual, oracle):
+    (bucket, group, exact), = oracle
+    verify(actual, [(bucket, group, PINNED_ESTIMATES[engine])])
+    estimate = actual[0][2]
+    return {"observed_estimate": estimate, "estimate_error": estimate - exact}
+
+
 def run_workload(args, services, client, workload, tables):
     from cases import expected
     from execution import execute
@@ -267,38 +276,33 @@ def run_workload(args, services, client, workload, tables):
     case, routes = routes_for(args.converter, workload, tables)
     approximate = workload == "distinct_approx"
     oracle = (
-        {k: [(100_000_000, "many", value)] for k, value in ESTIMATES.items()}
-        if approximate
-        else [(100_000_000, "many", ROWS // 2)]
-        if workload == "distinct_exact"
+        [(100_000_000, "many", EXACT_DISTINCT)]
+        if workload in ("distinct_exact", "distinct_approx")
         else expected(case, ROWS)
     )
-    observed = {name: [] for name in routes}
+
+    def check_route(name, actual, expected):
+        return check_estimate(routes[name]["engine"], actual, expected)
 
     def run(name):
         route = routes[name]
         engine = route["engine"]
         services.query_settings = route["settings"]
         actual, _ = execute(services, case, engine, route["compiled"])
-        if approximate:
-            verify(actual, oracle[engine])
-            observed[name].append(actual[0][2])
-            actual = True
         return Outcome(
             actual, services.last_query_id if engine.endswith("_ch") else None
         )
 
     samples = measure(
         {name: partial(run, name) for name in routes},
-        True if approximate else oracle,
+        oracle,
         args.session,
+        check_result=check_route if approximate else None,
     )
     add_counters(client, samples)
     check_counters(samples)
     for sample in samples:
         tier = sample["route"]
-        if approximate:
-            sample["observed_estimate"] = observed[tier][sample["iteration"] + 2]
         sample["route"] = workload + "_" + tier
     return (
         samples,
@@ -334,6 +338,7 @@ def counts(args, services, client, ice, out):
         "routes": routes,
         "sources": sources,
         "oracles": oracles,
+        "pinned_estimates": PINNED_ESTIMATES,
         "input_sha256": hashlib.sha256(
             json.dumps(hashes, sort_keys=True).encode()
         ).hexdigest(),

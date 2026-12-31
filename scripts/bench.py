@@ -19,6 +19,7 @@ from controls import verify
 from models import EngineReport
 
 REPOSITORY = "https://github.com/f1b0-gh/rsigma-antalya.git"
+PUBLIC_ROUTES = {"hot", "pin", "catalogue", "pysigma_ch", "pysigma_esql", "pysigma_lucene"}
 PROFILES = {
     "smoke": dict(rows=8192, sessions=1, warmups=1, samples=1),
     "campaign": dict(rows=1_000_000, sessions=2, warmups=2, samples=7),
@@ -141,12 +142,21 @@ def validate_report(report: EngineReport, profile: str) -> None:
 
 
 def public_medians(report: EngineReport) -> list[dict[str, dict[str, float]]]:
-    public_routes = {"hot", "pin", "catalogue", "pysigma_ch", "pysigma_esql", "pysigma_lucene"}
     return [
         {name: {route: statistics.median(s.wall_ns for s in result.executions
                                          if s.route == route and not s.warmup) / 1e6
-                for route in sorted(public_routes.intersection(result.queries))}
+                for route in sorted(PUBLIC_ROUTES.intersection(result.queries))}
          for name, result in session.profiles.items()} for session in report.sessions
+    ]
+
+
+def public_samples(report: EngineReport) -> list[dict[str, list[dict]]]:
+    """Keep trial order and numeric timings without exposing engine diagnostics."""
+    return [
+        {name: [s.model_dump(include={"route", "iteration", "warmup", "wall_ns"})
+                for s in result.executions if s.route in PUBLIC_ROUTES]
+         for name, result in session.profiles.items()}
+        for session in report.sessions
     ]
 
 
@@ -169,6 +179,7 @@ def run(work, evidence, profile):
         report = EngineReport.model_validate_json((evidence / "engine/report.json").read_bytes())
         validate_report(report, profile)
         summary["session_medians_ms"] = public_medians(report)
+        summary["session_samples"] = public_samples(report)
         summary["state"] = manifest["state"] = "complete"
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as err:
         manifest["error"] = str(err)

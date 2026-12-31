@@ -1,0 +1,3445 @@
+{
+  "rows": 1000000,
+  "complete": true,
+  "layout": {
+    "name": "time256k",
+    "files": 4,
+    "row_group_size": 262144,
+    "compression": "zstd",
+    "dictionary": true,
+    "order": "time",
+    "page_bytes": 1048576
+  },
+  "binary_sha256": "9ddb6f7ff72b0d2f642253722b3757e18c3a1ee43d4f3b99bfbb316e641ee6b0",
+  "packages": {
+    "pysigma": "1.5.1",
+    "pysigma-backend-elasticsearch": "2.1.1",
+    "pysigma-backend-clickhouse": "1.1.1",
+    "pyarrow": "20.0.0"
+  },
+  "direct_count": true,
+  "scope": "Matched generated query HTTP/JSON latency, full-span eight-pattern fixture; exact and approximate contracts separated. Host source checks/runner/triage/delivery excluded; local S3 and warm metadata/OS permitted.",
+  "report_gz_sha256": "efd31455c0bb10532b431c919bf6c3e58cf91060f2c5b8977a4889dad378150e",
+  "sessions": [
+    {
+      "complete": true,
+      "input_sha256": "473ce6101153c14100d8c6c22ed8f09cb96bb86d81043b62b48ec29af3ec3497",
+      "host_start": {
+        "loadavg": [
+          21.20849609375,
+          23.00390625,
+          20.59033203125
+        ],
+        "cpu_pressure": "some avg10=41.61 avg60=41.67 avg300=46.46 total=106650056115\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+        "memory_pressure": "some avg10=0.82 avg60=1.62 avg300=1.66 total=8401252014\nfull avg10=0.62 avg60=1.08 avg300=1.05 total=5484156530\n"
+      },
+      "host_end": {
+        "loadavg": [
+          19.42138671875,
+          22.0439453125,
+          21.029296875
+        ],
+        "cpu_pressure": "some avg10=33.65 avg60=34.12 avg300=41.09 total=106778953203\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+        "memory_pressure": "some avg10=2.72 avg60=2.98 avg300=2.80 total=8414535867\nfull avg10=1.81 avg60=2.00 avg300=1.89 total=5493845748\n"
+      },
+      "profiles": {
+        "contains": {
+          "queries": {
+            "hot": "bbec33330d526bd5a9fe819c9ad82a481ae06f5f63e26e7ba9d416bc1526974c",
+            "catalogue": "2447fee921cf4cb5e7fe78a369c431d79b59f957bd45ced8cad239e28236a98a",
+            "pin": "bb50d896117dc9cc927707abc9e837825f22afa7f2895f4aeb1359ce995eee97",
+            "pysigma_ch": "0efacf04cb2fda778e8ca859dc42caa046b497a9b4caa1efbc8d9d128a0d7c68",
+            "pysigma_esql": "ac9693dc797a56b0b425107d79be541fbc833fd6d3b2864d576f343a75bf6d82",
+            "pysigma_lucene": "dbdbde9168faf494520049b7e9822b3eb45d3c1e47de5a4f7fc7db0bca8196f1"
+          },
+          "medians_ms": {
+            "hot": 38.202719,
+            "catalogue": 92.599962,
+            "pin": 65.259246,
+            "pysigma_ch": 66.238364,
+            "pysigma_esql": 61.359955,
+            "pysigma_lucene": 18.885267
+          },
+          "executions": [
+            {
+              "route": "hot",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 88945258,
+              "engine": {
+                "elapsed": 0.082411239,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 227513417,
+              "engine": {
+                "elapsed": 0.213230821,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 56115572,
+              "engine": {
+                "elapsed": 0.049205871,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_ch",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 77312967,
+              "engine": {
+                "elapsed": 0.073062997,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 194759508,
+              "engine": {
+                "took_ms": 187
+              }
+            },
+            {
+              "route": "pysigma_lucene",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 57035185,
+              "engine": {
+                "took_ms": 50
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 95520624,
+              "engine": {
+                "elapsed": 0.090997013,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 65370994,
+              "engine": {
+                "elapsed": 0.059320631,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_ch",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 69770565,
+              "engine": {
+                "elapsed": 0.063571928,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 69722164,
+              "engine": {
+                "took_ms": 63
+              }
+            },
+            {
+              "route": "pysigma_lucene",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 26100597,
+              "engine": {
+                "took_ms": 16
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 39043479,
+              "engine": {
+                "elapsed": 0.034447791,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 60607824,
+              "engine": {
+                "elapsed": 0.053385929,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_ch",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 56669491,
+              "engine": {
+                "elapsed": 0.051018207,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 45556336,
+              "engine": {
+                "took_ms": 38
+              }
+            },
+            {
+              "route": "pysigma_lucene",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 21133837,
+              "engine": {
+                "took_ms": 14
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 30443666,
+              "engine": {
+                "elapsed": 0.026483891,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 88737617,
+              "engine": {
+                "elapsed": 0.08394239,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_ch",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 55807079,
+              "engine": {
+                "elapsed": 0.050641548,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 61359955,
+              "engine": {
+                "took_ms": 50
+              }
+            },
+            {
+              "route": "pysigma_lucene",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 14306481,
+              "engine": {
+                "took_ms": 9
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 38202719,
+              "engine": {
+                "elapsed": 0.033192726,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 102764799,
+              "engine": {
+                "elapsed": 0.096050028,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 63069064,
+              "engine": {
+                "elapsed": 0.056663973,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 68143032,
+              "engine": {
+                "took_ms": 59
+              }
+            },
+            {
+              "route": "pysigma_lucene",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 16428288,
+              "engine": {
+                "took_ms": 10
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 42949125,
+              "engine": {
+                "elapsed": 0.03890121,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 83852154,
+              "engine": {
+                "elapsed": 0.078543028,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 51194908,
+              "engine": {
+                "elapsed": 0.045828371,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_ch",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 63034841,
+              "engine": {
+                "elapsed": 0.056640227,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pysigma_lucene",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 21149971,
+              "engine": {
+                "took_ms": 14
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 38092717,
+              "engine": {
+                "elapsed": 0.034062052,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 93629018,
+              "engine": {
+                "elapsed": 0.086671894,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 65259246,
+              "engine": {
+                "elapsed": 0.060426862,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_ch",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 70060060,
+              "engine": {
+                "elapsed": 0.065014379,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 61878184,
+              "engine": {
+                "took_ms": 54
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 32690142,
+              "engine": {
+                "elapsed": 0.025634401,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 92599962,
+              "engine": {
+                "elapsed": 0.087295864,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 71138006,
+              "engine": {
+                "elapsed": 0.055614594,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_ch",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 66238364,
+              "engine": {
+                "elapsed": 0.062348152,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 49562486,
+              "engine": {
+                "took_ms": 40
+              }
+            },
+            {
+              "route": "pysigma_lucene",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 18885267,
+              "engine": {
+                "took_ms": 12
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 148545468,
+              "engine": {
+                "elapsed": 0.1356498,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 73782023,
+              "engine": {
+                "elapsed": 0.066557962,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_ch",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 71475623,
+              "engine": {
+                "elapsed": 0.063289416,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 61889288,
+              "engine": {
+                "took_ms": 53
+              }
+            },
+            {
+              "route": "pysigma_lucene",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 32881788,
+              "engine": {
+                "took_ms": 16
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 53370353,
+              "engine": {
+                "elapsed": 0.045596914,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 67497968,
+              "engine": {
+                "elapsed": 0.059882023,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_ch",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 93516431,
+              "engine": {
+                "elapsed": 0.086384982,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 52006824,
+              "engine": {
+                "took_ms": 45
+              }
+            },
+            {
+              "route": "pysigma_lucene",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 14445188,
+              "engine": {
+                "took_ms": 8
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 38994380,
+              "engine": {
+                "elapsed": 0.035214728,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 85368638,
+              "engine": {
+                "elapsed": 0.07847528,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            }
+          ]
+        },
+        "count": {
+          "queries": {
+            "hot": "dd4d63a8242c45ce0c621f92d4689dc5081f511e674a3dfbbcf021be056aec5f",
+            "catalogue": "c10513e82c665cb4e24fd65ce7c9530d2304d41efd598f98144362918a72c749",
+            "pin": "be73eabb52783ccd930ec6be4d0fe419cd203a7756ed20deff612c0f05ea7b17",
+            "pysigma_esql": "a24c7e910d48cbc7dfb7b9531f0f5e47f7ab3c16886b40fa45b7c7d413f18921"
+          },
+          "medians_ms": {
+            "hot": 123.120873,
+            "catalogue": 167.699558,
+            "pin": 110.463437,
+            "pysigma_esql": 182.342049
+          },
+          "executions": [
+            {
+              "route": "hot",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 178863208,
+              "engine": {
+                "elapsed": 0.172692997,
+                "rows_read": 1000000,
+                "bytes_read": 29274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 167927872,
+              "engine": {
+                "elapsed": 0.160825198,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 99674839,
+              "engine": {
+                "elapsed": 0.092527954,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 935141196,
+              "engine": {
+                "took_ms": 883
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 167763672,
+              "engine": {
+                "elapsed": 0.155275744,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 118392206,
+              "engine": {
+                "elapsed": 0.109427886,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 280606984,
+              "engine": {
+                "took_ms": 262
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 105465457,
+              "engine": {
+                "elapsed": 0.090093045,
+                "rows_read": 1000000,
+                "bytes_read": 29274720
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 138749538,
+              "engine": {
+                "elapsed": 0.126750644,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 349101251,
+              "engine": {
+                "took_ms": 321
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 114331229,
+              "engine": {
+                "elapsed": 0.100287495,
+                "rows_read": 1000000,
+                "bytes_read": 29274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 188220739,
+              "engine": {
+                "elapsed": 0.178411538,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 208217895,
+              "engine": {
+                "took_ms": 191
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 158373735,
+              "engine": {
+                "elapsed": 0.150949716,
+                "rows_read": 1000000,
+                "bytes_read": 29274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 171901615,
+              "engine": {
+                "elapsed": 0.164069089,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 110463437,
+              "engine": {
+                "elapsed": 0.100510711,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 96070561,
+              "engine": {
+                "elapsed": 0.08783749,
+                "rows_read": 1000000,
+                "bytes_read": 29274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 142508794,
+              "engine": {
+                "elapsed": 0.135923302,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 108784011,
+              "engine": {
+                "elapsed": 0.099172114,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 164292723,
+              "engine": {
+                "took_ms": 137
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 167699558,
+              "engine": {
+                "elapsed": 0.159342866,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 140546717,
+              "engine": {
+                "elapsed": 0.127070241,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 231262894,
+              "engine": {
+                "took_ms": 213
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 204012554,
+              "engine": {
+                "elapsed": 0.174747475,
+                "rows_read": 1000000,
+                "bytes_read": 29274720
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 193741487,
+              "engine": {
+                "elapsed": 0.178132379,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 182342049,
+              "engine": {
+                "took_ms": 162
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 214356257,
+              "engine": {
+                "elapsed": 0.201760212,
+                "rows_read": 1000000,
+                "bytes_read": 29274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 303760797,
+              "engine": {
+                "elapsed": 0.294991896,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 131598671,
+              "engine": {
+                "took_ms": 120
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 123120873,
+              "engine": {
+                "elapsed": 0.11705326,
+                "rows_read": 1000000,
+                "bytes_read": 29274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 143178371,
+              "engine": {
+                "elapsed": 0.135623818,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 108198313,
+              "engine": {
+                "elapsed": 0.101868862,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 105643275,
+              "engine": {
+                "elapsed": 0.097566582,
+                "rows_read": 1000000,
+                "bytes_read": 29274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 155455307,
+              "engine": {
+                "elapsed": 0.145389367,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 106085447,
+              "engine": {
+                "elapsed": 0.099285818,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 139215734,
+              "engine": {
+                "took_ms": 120
+              }
+            }
+          ]
+        },
+        "distinct_exact": {
+          "queries": {
+            "hot": "19a47d7f00464f0df29147a4573f6d86f0a2d14166176a89c2e519b554df128b",
+            "catalogue": "52ef8e86c23a01405c62de8b1faac87bb59f9aa4230ef582c3558be003909eea",
+            "pin": "2e2d83d6a03bc39fbb1bb489e20fa0e5561999b7dfc1ff63ee6f57770fa267d1"
+          },
+          "medians_ms": {
+            "hot": 104.190487,
+            "catalogue": 149.755623,
+            "pin": 125.271803
+          },
+          "executions": [
+            {
+              "route": "hot",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 391068812,
+              "engine": {
+                "elapsed": 0.380159527,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 169554286,
+              "engine": {
+                "elapsed": 0.161373249,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 136384190,
+              "engine": {
+                "elapsed": 0.122833402,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 155139481,
+              "engine": {
+                "elapsed": 0.14678698,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 138956410,
+              "engine": {
+                "elapsed": 0.132256794,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 126068145,
+              "engine": {
+                "elapsed": 0.117760692,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 130316717,
+              "engine": {
+                "elapsed": 0.117886687,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 112277239,
+              "engine": {
+                "elapsed": 0.104329473,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 149755623,
+              "engine": {
+                "elapsed": 0.143380076,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 97421310,
+              "engine": {
+                "elapsed": 0.089389175,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 172636563,
+              "engine": {
+                "elapsed": 0.159959362,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 137510466,
+              "engine": {
+                "elapsed": 0.126426086,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 175876125,
+              "engine": {
+                "elapsed": 0.168535778,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 132860300,
+              "engine": {
+                "elapsed": 0.122383268,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 99523909,
+              "engine": {
+                "elapsed": 0.092206609,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 112156831,
+              "engine": {
+                "elapsed": 0.106138527,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 95261788,
+              "engine": {
+                "elapsed": 0.089566574,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 146425266,
+              "engine": {
+                "elapsed": 0.137095323,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 107196008,
+              "engine": {
+                "elapsed": 0.098332681,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 142309674,
+              "engine": {
+                "elapsed": 0.133156641,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 114628896,
+              "engine": {
+                "elapsed": 0.105917965,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 148222097,
+              "engine": {
+                "elapsed": 0.139176202,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 114490539,
+              "engine": {
+                "elapsed": 0.10660158,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 104190487,
+              "engine": {
+                "elapsed": 0.094431434,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 125271803,
+              "engine": {
+                "elapsed": 0.117363918,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 117925170,
+              "engine": {
+                "elapsed": 0.11052853,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 162205488,
+              "engine": {
+                "elapsed": 0.151059996,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            }
+          ]
+        },
+        "distinct_hll": {
+          "queries": {
+            "hot": "f92f2cfc099ee18ec5ccf68a9d827cf1d4e4b0bd9083f0b2c841f9ffc67e164f",
+            "catalogue": "94009bde1c30d60d5c30b2cbcbde0121068704ea437c0aa34bc0c805c5df299f",
+            "pin": "53e9b1e0129a4082ebd9107a2176b8a21a0e18e573a2fcee66f6be57be720e75",
+            "pysigma_esql": "74422f0df17d523aefcefdcd4a1923f9cb539497093b1bde621ca879181dc8c8"
+          },
+          "medians_ms": {
+            "hot": 114.13106,
+            "catalogue": 147.350047,
+            "pin": 124.330399,
+            "pysigma_esql": 186.051018
+          },
+          "executions": [
+            {
+              "route": "hot",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 809952915,
+              "engine": {
+                "elapsed": 0.795662358,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 242242368,
+              "engine": {
+                "elapsed": 0.231331477,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 168168407,
+              "engine": {
+                "elapsed": 0.160171821,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 357567592,
+              "engine": {
+                "took_ms": 340
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 198474763,
+              "engine": {
+                "elapsed": 0.190807553,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 187495566,
+              "engine": {
+                "elapsed": 0.177089144,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 223527517,
+              "engine": {
+                "took_ms": 211
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 122566395,
+              "engine": {
+                "elapsed": 0.114003668,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 125721238,
+              "engine": {
+                "elapsed": 0.118054517,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 186051018,
+              "engine": {
+                "took_ms": 172
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 114251258,
+              "engine": {
+                "elapsed": 0.108259495,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 162615252,
+              "engine": {
+                "elapsed": 0.154564049,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 205700289,
+              "engine": {
+                "took_ms": 192
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 177905041,
+              "engine": {
+                "elapsed": 0.168852023,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 157487086,
+              "engine": {
+                "elapsed": 0.149746822,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 124330399,
+              "engine": {
+                "elapsed": 0.117508142,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 103359434,
+              "engine": {
+                "elapsed": 0.096879403,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 137180600,
+              "engine": {
+                "elapsed": 0.129833966,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 112551160,
+              "engine": {
+                "elapsed": 0.105507222,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 212899696,
+              "engine": {
+                "took_ms": 201
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 161508252,
+              "engine": {
+                "elapsed": 0.153086957,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 119653485,
+              "engine": {
+                "elapsed": 0.111393664,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 179618829,
+              "engine": {
+                "took_ms": 171
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 114483344,
+              "engine": {
+                "elapsed": 0.106686089,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 103970554,
+              "engine": {
+                "elapsed": 0.09643779,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 153450625,
+              "engine": {
+                "took_ms": 144
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 114131060,
+              "engine": {
+                "elapsed": 0.105156684,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 133705530,
+              "engine": {
+                "elapsed": 0.127436841,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 189202648,
+              "engine": {
+                "took_ms": 179
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 108796651,
+              "engine": {
+                "elapsed": 0.101529288,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 147350047,
+              "engine": {
+                "elapsed": 0.139714685,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 136006273,
+              "engine": {
+                "elapsed": 0.127569961,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 102573848,
+              "engine": {
+                "elapsed": 0.092656253,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 141314840,
+              "engine": {
+                "elapsed": 0.131165997,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 134712306,
+              "engine": {
+                "elapsed": 0.128064933,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 175226940,
+              "engine": {
+                "took_ms": 165
+              }
+            }
+          ]
+        }
+      },
+      "engines": {
+        "image": "altinity/clickhouse-server@sha256:aec9534624af9142abe87aab1b51ff5bcca9e74ca3b7e58fead2c1ec5e157cdf",
+        "elasticsearch_image": "docker.elastic.co/elasticsearch/elasticsearch@sha256:79b4f1de4c15e6eca824723086a51e5934406d614d410cc11be77748cafac537",
+        "cpus": 2,
+        "memory_bytes": 4294967296,
+        "es_cpus": 2,
+        "es_memory_bytes": 4294967296,
+        "es_heap_bytes": 2147483648
+      }
+    },
+    {
+      "complete": true,
+      "input_sha256": "473ce6101153c14100d8c6c22ed8f09cb96bb86d81043b62b48ec29af3ec3497",
+      "host_start": {
+        "loadavg": [
+          19.7880859375,
+          22.07666015625,
+          21.04541015625
+        ],
+        "cpu_pressure": "some avg10=35.34 avg60=34.41 avg300=41.10 total=106780328165\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+        "memory_pressure": "some avg10=2.77 avg60=2.98 avg300=2.80 total=8414610380\nfull avg10=1.84 avg60=2.00 avg300=1.89 total=5493898474\n"
+      },
+      "host_end": {
+        "loadavg": [
+          19.0400390625,
+          20.16845703125,
+          20.517578125
+        ],
+        "cpu_pressure": "some avg10=30.14 avg60=27.92 avg300=32.74 total=106871054603\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+        "memory_pressure": "some avg10=2.76 avg60=2.22 avg300=2.36 total=8422277526\nfull avg10=1.52 avg60=1.52 avg300=1.68 total=5499852344\n"
+      },
+      "profiles": {
+        "contains": {
+          "queries": {
+            "hot": "bbec33330d526bd5a9fe819c9ad82a481ae06f5f63e26e7ba9d416bc1526974c",
+            "catalogue": "2447fee921cf4cb5e7fe78a369c431d79b59f957bd45ced8cad239e28236a98a",
+            "pin": "bb50d896117dc9cc927707abc9e837825f22afa7f2895f4aeb1359ce995eee97",
+            "pysigma_ch": "0efacf04cb2fda778e8ca859dc42caa046b497a9b4caa1efbc8d9d128a0d7c68",
+            "pysigma_esql": "ac9693dc797a56b0b425107d79be541fbc833fd6d3b2864d576f343a75bf6d82",
+            "pysigma_lucene": "dbdbde9168faf494520049b7e9822b3eb45d3c1e47de5a4f7fc7db0bca8196f1"
+          },
+          "medians_ms": {
+            "hot": 40.024182,
+            "catalogue": 99.615665,
+            "pin": 60.331043,
+            "pysigma_ch": 60.162863,
+            "pysigma_esql": 52.775293,
+            "pysigma_lucene": 18.871252
+          },
+          "executions": [
+            {
+              "route": "hot",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 34616642,
+              "engine": {
+                "elapsed": 0.030581642,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 85666830,
+              "engine": {
+                "elapsed": 0.081006393,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 51897095,
+              "engine": {
+                "elapsed": 0.046740219,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_ch",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 61953550,
+              "engine": {
+                "elapsed": 0.054763494,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 114057868,
+              "engine": {
+                "took_ms": 104
+              }
+            },
+            {
+              "route": "pysigma_lucene",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 31527377,
+              "engine": {
+                "took_ms": 25
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 93727261,
+              "engine": {
+                "elapsed": 0.088454655,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 71258432,
+              "engine": {
+                "elapsed": 0.061489657,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_ch",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 62155883,
+              "engine": {
+                "elapsed": 0.055706505,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 94669922,
+              "engine": {
+                "took_ms": 81
+              }
+            },
+            {
+              "route": "pysigma_lucene",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 20844437,
+              "engine": {
+                "took_ms": 12
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 34918710,
+              "engine": {
+                "elapsed": 0.028845502,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 55996141,
+              "engine": {
+                "elapsed": 0.049403237,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_ch",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 55082394,
+              "engine": {
+                "elapsed": 0.049715012,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 46768854,
+              "engine": {
+                "took_ms": 41
+              }
+            },
+            {
+              "route": "pysigma_lucene",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 15455544,
+              "engine": {
+                "took_ms": 11
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 31407667,
+              "engine": {
+                "elapsed": 0.025745411,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 90820214,
+              "engine": {
+                "elapsed": 0.083796942,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_ch",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 57632407,
+              "engine": {
+                "elapsed": 0.053875379,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 66605747,
+              "engine": {
+                "took_ms": 60
+              }
+            },
+            {
+              "route": "pysigma_lucene",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 18871252,
+              "engine": {
+                "took_ms": 12
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 69690402,
+              "engine": {
+                "elapsed": 0.057210699,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 107266262,
+              "engine": {
+                "elapsed": 0.09488357,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 72939815,
+              "engine": {
+                "elapsed": 0.065627674,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 51036987,
+              "engine": {
+                "took_ms": 41
+              }
+            },
+            {
+              "route": "pysigma_lucene",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 20060736,
+              "engine": {
+                "took_ms": 14
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 41923683,
+              "engine": {
+                "elapsed": 0.034247665,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 83518201,
+              "engine": {
+                "elapsed": 0.079398203,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 60331043,
+              "engine": {
+                "elapsed": 0.055796322,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_ch",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 79558561,
+              "engine": {
+                "elapsed": 0.074914746,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pysigma_lucene",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 13521890,
+              "engine": {
+                "took_ms": 8
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 40024182,
+              "engine": {
+                "elapsed": 0.034402994,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 99615665,
+              "engine": {
+                "elapsed": 0.093387199,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 59061240,
+              "engine": {
+                "elapsed": 0.052896608,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_ch",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 60162863,
+              "engine": {
+                "elapsed": 0.052857776,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 69972146,
+              "engine": {
+                "took_ms": 63
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 29073328,
+              "engine": {
+                "elapsed": 0.025171936,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 97669160,
+              "engine": {
+                "elapsed": 0.092804923,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 60528697,
+              "engine": {
+                "elapsed": 0.053016109,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_ch",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 64853402,
+              "engine": {
+                "elapsed": 0.059679833,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 76871658,
+              "engine": {
+                "took_ms": 70
+              }
+            },
+            {
+              "route": "pysigma_lucene",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 19714598,
+              "engine": {
+                "took_ms": 11
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 106194113,
+              "engine": {
+                "elapsed": 0.102038006,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 63554266,
+              "engine": {
+                "elapsed": 0.058339071,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_ch",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 57454657,
+              "engine": {
+                "elapsed": 0.052725285,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 52775293,
+              "engine": {
+                "took_ms": 47
+              }
+            },
+            {
+              "route": "pysigma_lucene",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 16501712,
+              "engine": {
+                "took_ms": 9
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 41244607,
+              "engine": {
+                "elapsed": 0.030719929,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 56930910,
+              "engine": {
+                "elapsed": 0.051359729,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            },
+            {
+              "route": "pysigma_ch",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 76904622,
+              "engine": {
+                "elapsed": 0.07039944,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 51779341,
+              "engine": {
+                "took_ms": 40
+              }
+            },
+            {
+              "route": "pysigma_lucene",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 19915394,
+              "engine": {
+                "took_ms": 14
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 38796914,
+              "engine": {
+                "elapsed": 0.034569359,
+                "rows_read": 1000000,
+                "bytes_read": 9998476
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 109976073,
+              "engine": {
+                "elapsed": 0.10075626,
+                "rows_read": 1000000,
+                "bytes_read": 318
+              }
+            }
+          ]
+        },
+        "count": {
+          "queries": {
+            "hot": "dd4d63a8242c45ce0c621f92d4689dc5081f511e674a3dfbbcf021be056aec5f",
+            "catalogue": "c10513e82c665cb4e24fd65ce7c9530d2304d41efd598f98144362918a72c749",
+            "pin": "be73eabb52783ccd930ec6be4d0fe419cd203a7756ed20deff612c0f05ea7b17",
+            "pysigma_esql": "a24c7e910d48cbc7dfb7b9531f0f5e47f7ab3c16886b40fa45b7c7d413f18921"
+          },
+          "medians_ms": {
+            "hot": 126.756104,
+            "catalogue": 183.908274,
+            "pin": 131.944969,
+            "pysigma_esql": 213.333607
+          },
+          "executions": [
+            {
+              "route": "hot",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 151211321,
+              "engine": {
+                "elapsed": 0.144962808,
+                "rows_read": 1000000,
+                "bytes_read": 29274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 151358548,
+              "engine": {
+                "elapsed": 0.145033769,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 169931294,
+              "engine": {
+                "elapsed": 0.163538976,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 870621593,
+              "engine": {
+                "took_ms": 837
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 138432552,
+              "engine": {
+                "elapsed": 0.131752555,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 134843845,
+              "engine": {
+                "elapsed": 0.129250384,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 456674544,
+              "engine": {
+                "took_ms": 416
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 160016130,
+              "engine": {
+                "elapsed": 0.149764117,
+                "rows_read": 1000000,
+                "bytes_read": 29274720
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 191535614,
+              "engine": {
+                "elapsed": 0.175618692,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 407372440,
+              "engine": {
+                "took_ms": 381
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 209462597,
+              "engine": {
+                "elapsed": 0.19898646,
+                "rows_read": 1000000,
+                "bytes_read": 29274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 237372282,
+              "engine": {
+                "elapsed": 0.226293336,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 263200456,
+              "engine": {
+                "took_ms": 240
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 172529985,
+              "engine": {
+                "elapsed": 0.155003897,
+                "rows_read": 1000000,
+                "bytes_read": 29274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 194636122,
+              "engine": {
+                "elapsed": 0.187472398,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 157332717,
+              "engine": {
+                "elapsed": 0.145544314,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 139235458,
+              "engine": {
+                "elapsed": 0.131974233,
+                "rows_read": 1000000,
+                "bytes_read": 29274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 183908274,
+              "engine": {
+                "elapsed": 0.173039694,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 131944969,
+              "engine": {
+                "elapsed": 0.120197563,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 236051284,
+              "engine": {
+                "took_ms": 212
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 184681778,
+              "engine": {
+                "elapsed": 0.174538579,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 144755305,
+              "engine": {
+                "elapsed": 0.138674624,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 213333607,
+              "engine": {
+                "took_ms": 200
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 117748402,
+              "engine": {
+                "elapsed": 0.109787636,
+                "rows_read": 1000000,
+                "bytes_read": 29274720
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 127159025,
+              "engine": {
+                "elapsed": 0.120144692,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 129620058,
+              "engine": {
+                "took_ms": 117
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 101447208,
+              "engine": {
+                "elapsed": 0.09285835,
+                "rows_read": 1000000,
+                "bytes_read": 29274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 143326750,
+              "engine": {
+                "elapsed": 0.130617686,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 147549067,
+              "engine": {
+                "took_ms": 134
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 126756104,
+              "engine": {
+                "elapsed": 0.114141256,
+                "rows_read": 1000000,
+                "bytes_read": 29274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 183083435,
+              "engine": {
+                "elapsed": 0.170344828,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 113770185,
+              "engine": {
+                "elapsed": 0.107221281,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 102917808,
+              "engine": {
+                "elapsed": 0.094945098,
+                "rows_read": 1000000,
+                "bytes_read": 29274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 159598191,
+              "engine": {
+                "elapsed": 0.146646704,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 114377254,
+              "engine": {
+                "elapsed": 0.108361037,
+                "rows_read": 500000,
+                "bytes_read": 5828
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 147457923,
+              "engine": {
+                "took_ms": 139
+              }
+            }
+          ]
+        },
+        "distinct_exact": {
+          "queries": {
+            "hot": "19a47d7f00464f0df29147a4573f6d86f0a2d14166176a89c2e519b554df128b",
+            "catalogue": "52ef8e86c23a01405c62de8b1faac87bb59f9aa4230ef582c3558be003909eea",
+            "pin": "2e2d83d6a03bc39fbb1bb489e20fa0e5561999b7dfc1ff63ee6f57770fa267d1"
+          },
+          "medians_ms": {
+            "hot": 117.020853,
+            "catalogue": 157.644561,
+            "pin": 124.054393
+          },
+          "executions": [
+            {
+              "route": "hot",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 153756302,
+              "engine": {
+                "elapsed": 0.144361813,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 161390065,
+              "engine": {
+                "elapsed": 0.155125001,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 145524407,
+              "engine": {
+                "elapsed": 0.136089969,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 158848573,
+              "engine": {
+                "elapsed": 0.150646083,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 129854657,
+              "engine": {
+                "elapsed": 0.121245545,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 117999135,
+              "engine": {
+                "elapsed": 0.110863626,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 124054393,
+              "engine": {
+                "elapsed": 0.11768233,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 98679985,
+              "engine": {
+                "elapsed": 0.092228162,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 145185392,
+              "engine": {
+                "elapsed": 0.132848657,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 103050018,
+              "engine": {
+                "elapsed": 0.093622354,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 157644561,
+              "engine": {
+                "elapsed": 0.145072737,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 132383367,
+              "engine": {
+                "elapsed": 0.119527284,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 164198703,
+              "engine": {
+                "elapsed": 0.154925879,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 117105922,
+              "engine": {
+                "elapsed": 0.109201519,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 117020853,
+              "engine": {
+                "elapsed": 0.111414612,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 158006903,
+              "engine": {
+                "elapsed": 0.150596075,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 125499640,
+              "engine": {
+                "elapsed": 0.117617587,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 197684177,
+              "engine": {
+                "elapsed": 0.187472813,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 101048057,
+              "engine": {
+                "elapsed": 0.087487894,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 145030482,
+              "engine": {
+                "elapsed": 0.139255222,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 120083927,
+              "engine": {
+                "elapsed": 0.114285759,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 158355486,
+              "engine": {
+                "elapsed": 0.151300994,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 120408764,
+              "engine": {
+                "elapsed": 0.113496401,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 121049357,
+              "engine": {
+                "elapsed": 0.11015305,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 142326536,
+              "engine": {
+                "elapsed": 0.131962148,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 140752920,
+              "engine": {
+                "elapsed": 0.106616585,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 147337862,
+              "engine": {
+                "elapsed": 0.137915087,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            }
+          ]
+        },
+        "distinct_hll": {
+          "queries": {
+            "hot": "f92f2cfc099ee18ec5ccf68a9d827cf1d4e4b0bd9083f0b2c841f9ffc67e164f",
+            "catalogue": "94009bde1c30d60d5c30b2cbcbde0121068704ea437c0aa34bc0c805c5df299f",
+            "pin": "53e9b1e0129a4082ebd9107a2176b8a21a0e18e573a2fcee66f6be57be720e75",
+            "pysigma_esql": "74422f0df17d523aefcefdcd4a1923f9cb539497093b1bde621ca879181dc8c8"
+          },
+          "medians_ms": {
+            "hot": 111.663249,
+            "catalogue": 143.729458,
+            "pin": 124.420714,
+            "pysigma_esql": 187.822719
+          },
+          "executions": [
+            {
+              "route": "hot",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 283144687,
+              "engine": {
+                "elapsed": 0.234689214,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 227584016,
+              "engine": {
+                "elapsed": 0.217486774,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 107007003,
+              "engine": {
+                "elapsed": 0.099394261,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 0,
+              "warmup": true,
+              "wall_ns": 325017803,
+              "engine": {
+                "took_ms": 315
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 172583060,
+              "engine": {
+                "elapsed": 0.162642126,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 102321491,
+              "engine": {
+                "elapsed": 0.095974433,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 185035315,
+              "engine": {
+                "took_ms": 171
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 1,
+              "warmup": true,
+              "wall_ns": 110185805,
+              "engine": {
+                "elapsed": 0.101112382,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 144462453,
+              "engine": {
+                "elapsed": 0.137186072,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 166921154,
+              "engine": {
+                "took_ms": 156
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 111663249,
+              "engine": {
+                "elapsed": 0.105856141,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 2,
+              "warmup": false,
+              "wall_ns": 190963948,
+              "engine": {
+                "elapsed": 0.181257823,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 184389552,
+              "engine": {
+                "took_ms": 173
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 116121772,
+              "engine": {
+                "elapsed": 0.109309144,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 164931207,
+              "engine": {
+                "elapsed": 0.151508563,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 3,
+              "warmup": false,
+              "wall_ns": 124420714,
+              "engine": {
+                "elapsed": 0.114679947,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 113798747,
+              "engine": {
+                "elapsed": 0.102622233,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 143729458,
+              "engine": {
+                "elapsed": 0.134625932,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 133667276,
+              "engine": {
+                "elapsed": 0.12471461,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 4,
+              "warmup": false,
+              "wall_ns": 177182664,
+              "engine": {
+                "took_ms": 166
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 181258801,
+              "engine": {
+                "elapsed": 0.170663374,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 123416590,
+              "engine": {
+                "elapsed": 0.113685742,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 187822719,
+              "engine": {
+                "took_ms": 177
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 5,
+              "warmup": false,
+              "wall_ns": 120322158,
+              "engine": {
+                "elapsed": 0.112665415,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 164180960,
+              "engine": {
+                "elapsed": 0.15084122,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 222294158,
+              "engine": {
+                "took_ms": 210
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 109012523,
+              "engine": {
+                "elapsed": 0.102879112,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 6,
+              "warmup": false,
+              "wall_ns": 134878551,
+              "engine": {
+                "elapsed": 0.127437831,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 197639195,
+              "engine": {
+                "took_ms": 188
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 109727150,
+              "engine": {
+                "elapsed": 0.098669157,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 143082508,
+              "engine": {
+                "elapsed": 0.137000988,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 7,
+              "warmup": false,
+              "wall_ns": 111303420,
+              "engine": {
+                "elapsed": 0.102419061,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "hot",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 102836368,
+              "engine": {
+                "elapsed": 0.095810023,
+                "rows_read": 1000000,
+                "bytes_read": 37274720
+              }
+            },
+            {
+              "route": "catalogue",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 138874020,
+              "engine": {
+                "elapsed": 0.131048049,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pin",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 108993246,
+              "engine": {
+                "elapsed": 0.099449575,
+                "rows_read": 500000,
+                "bytes_read": 5989
+              }
+            },
+            {
+              "route": "pysigma_esql",
+              "iteration": 8,
+              "warmup": false,
+              "wall_ns": 190596366,
+              "engine": {
+                "took_ms": 174
+              }
+            }
+          ]
+        }
+      },
+      "engines": {
+        "image": "altinity/clickhouse-server@sha256:aec9534624af9142abe87aab1b51ff5bcca9e74ca3b7e58fead2c1ec5e157cdf",
+        "elasticsearch_image": "docker.elastic.co/elasticsearch/elasticsearch@sha256:79b4f1de4c15e6eca824723086a51e5934406d614d410cc11be77748cafac537",
+        "cpus": 2,
+        "memory_bytes": 4294967296,
+        "es_cpus": 2,
+        "es_memory_bytes": 4294967296,
+        "es_heap_bytes": 2147483648
+      }
+    }
+  ]
+}

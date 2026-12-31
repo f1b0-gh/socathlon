@@ -25,7 +25,7 @@ def verify(actual, expected):
         )
 
 
-def measure(routes, expected, session):
+def measure(routes, expected, session, *, check_result=None):
     """Balance order across sessions; each three-route study uses every permutation twice."""
     names = list(routes)
     if len(names) == 3:
@@ -41,9 +41,14 @@ def measure(routes, expected, session):
             start = perf_counter_ns()
             outcome = routes[name]()
             elapsed = perf_counter_ns() - start
-            verify(outcome.value, expected)
+            if check_result is None:
+                verify(outcome.value, expected)
+                metrics = {}
+            else:
+                metrics = check_result(name, outcome.value, expected)
             samples.append(
                 {
+                    **metrics,
                     "route": name,
                     "iteration": iteration,
                     "wall_ns": elapsed,

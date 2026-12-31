@@ -1,0 +1,992 @@
+{
+  "samples": [
+    {
+      "route": "pysigma_esql",
+      "iteration": -2,
+      "wall_ns": 83959159,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": -2,
+      "wall_ns": 23823494,
+      "query_id": "rsigma-experiment-677d9f73344c4b499c3faeda14f4f5f1",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pin",
+      "iteration": -2,
+      "wall_ns": 33220790,
+      "query_id": "rsigma-experiment-83eba4c6fdf74f2da54a812fad67aabf",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 0,
+      "files": 4,
+      "groups": 4
+    },
+    {
+      "route": "hot",
+      "iteration": -2,
+      "wall_ns": 9442305,
+      "query_id": "rsigma-experiment-22eab334a4204bfcbd0d1afb553cbd98",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "projection",
+      "iteration": -2,
+      "wall_ns": 4082068,
+      "query_id": "rsigma-experiment-4aad754457a0491097dd9c7ee02a9896",
+      "read_rows": 8,
+      "projections": [
+        "default.events.counts_by_e"
+      ],
+      "marks": 1,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_lucene",
+      "iteration": -2,
+      "wall_ns": 15996577,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_lucene",
+      "iteration": -1,
+      "wall_ns": 13714312,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": -1,
+      "wall_ns": 27000384,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": -1,
+      "wall_ns": 27608856,
+      "query_id": "rsigma-experiment-d106e65cafd94bbdac1d11ef7cc9d394",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pin",
+      "iteration": -1,
+      "wall_ns": 14716986,
+      "query_id": "rsigma-experiment-d594791edef94b0ebe138dbe4c49f7ad",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 0,
+      "files": 4,
+      "groups": 4
+    },
+    {
+      "route": "hot",
+      "iteration": -1,
+      "wall_ns": 10575912,
+      "query_id": "rsigma-experiment-6583264b6a0440e788374a1a51b0348c",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "projection",
+      "iteration": -1,
+      "wall_ns": 3676447,
+      "query_id": "rsigma-experiment-a451e062e8d64108ac50ac16517c8663",
+      "read_rows": 8,
+      "projections": [
+        "default.events.counts_by_e"
+      ],
+      "marks": 1,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "hot",
+      "iteration": 0,
+      "wall_ns": 9198449,
+      "query_id": "rsigma-experiment-19cc1da1a1dc4bdf9204d7b5186100d8",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pin",
+      "iteration": 0,
+      "wall_ns": 14505991,
+      "query_id": "rsigma-experiment-66441f88c17f4cbca3823d522d1a5a9a",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 0,
+      "files": 4,
+      "groups": 4
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 0,
+      "wall_ns": 25276971,
+      "query_id": "rsigma-experiment-fcb933a4b5fc42f391938f97730347d8",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 0,
+      "wall_ns": 23129293,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_lucene",
+      "iteration": 0,
+      "wall_ns": 8558289,
+      "query_id": null
+    },
+    {
+      "route": "projection",
+      "iteration": 0,
+      "wall_ns": 5845677,
+      "query_id": "rsigma-experiment-8c4160e8ba554d49aaf82add297264e3",
+      "read_rows": 8,
+      "projections": [
+        "default.events.counts_by_e"
+      ],
+      "marks": 1,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pin",
+      "iteration": 1,
+      "wall_ns": 18360731,
+      "query_id": "rsigma-experiment-6197de4f229b4523b88b013456460033",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 0,
+      "files": 4,
+      "groups": 4
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 1,
+      "wall_ns": 24017279,
+      "query_id": "rsigma-experiment-53bb2c5ef2684affa2b9efdaa15ab2e9",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 1,
+      "wall_ns": 17571493,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_lucene",
+      "iteration": 1,
+      "wall_ns": 6248843,
+      "query_id": null
+    },
+    {
+      "route": "projection",
+      "iteration": 1,
+      "wall_ns": 23064423,
+      "query_id": "rsigma-experiment-62ceb86aa425444388a83f519dcaa75c",
+      "read_rows": 8,
+      "projections": [
+        "default.events.counts_by_e"
+      ],
+      "marks": 1,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "hot",
+      "iteration": 1,
+      "wall_ns": 8219308,
+      "query_id": "rsigma-experiment-b0ed93153e854f2987e4cf13d942f203",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 2,
+      "wall_ns": 25084633,
+      "query_id": "rsigma-experiment-255b5873f00d4d06a4cae698732c38fb",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 2,
+      "wall_ns": 19566431,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_lucene",
+      "iteration": 2,
+      "wall_ns": 5762436,
+      "query_id": null
+    },
+    {
+      "route": "projection",
+      "iteration": 2,
+      "wall_ns": 5349645,
+      "query_id": "rsigma-experiment-c5c2997ae16e4d52a00a1b54f39f3dbe",
+      "read_rows": 8,
+      "projections": [
+        "default.events.counts_by_e"
+      ],
+      "marks": 1,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "hot",
+      "iteration": 2,
+      "wall_ns": 10400128,
+      "query_id": "rsigma-experiment-6d6a28a729904e9d9ac7f57f2d6cc454",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pin",
+      "iteration": 2,
+      "wall_ns": 14123557,
+      "query_id": "rsigma-experiment-b274cc006a3d4b4c87c4f3800e8c8080",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 0,
+      "files": 4,
+      "groups": 4
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 3,
+      "wall_ns": 16145126,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_lucene",
+      "iteration": 3,
+      "wall_ns": 6285088,
+      "query_id": null
+    },
+    {
+      "route": "projection",
+      "iteration": 3,
+      "wall_ns": 5191599,
+      "query_id": "rsigma-experiment-88c2b81404044c778c8c04313a2e18d1",
+      "read_rows": 8,
+      "projections": [
+        "default.events.counts_by_e"
+      ],
+      "marks": 1,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "hot",
+      "iteration": 3,
+      "wall_ns": 7494603,
+      "query_id": "rsigma-experiment-8a74f92b9ffe441b9e3bad11758f9cde",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pin",
+      "iteration": 3,
+      "wall_ns": 15884901,
+      "query_id": "rsigma-experiment-7d5214e7088749f8b0f87d76e661a6af",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 0,
+      "files": 4,
+      "groups": 4
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 3,
+      "wall_ns": 25340845,
+      "query_id": "rsigma-experiment-b4f724280b6f4375976fcf5446cf870d",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_lucene",
+      "iteration": 4,
+      "wall_ns": 7426092,
+      "query_id": null
+    },
+    {
+      "route": "projection",
+      "iteration": 4,
+      "wall_ns": 4940421,
+      "query_id": "rsigma-experiment-47659e4064ce454e811b44a20122a3c7",
+      "read_rows": 8,
+      "projections": [
+        "default.events.counts_by_e"
+      ],
+      "marks": 1,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "hot",
+      "iteration": 4,
+      "wall_ns": 7416472,
+      "query_id": "rsigma-experiment-dbfc5fab644f498d88ac23284f8e1e86",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pin",
+      "iteration": 4,
+      "wall_ns": 13905385,
+      "query_id": "rsigma-experiment-50b830223cc94dad9924e43751b1be19",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 0,
+      "files": 4,
+      "groups": 4
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 4,
+      "wall_ns": 25123067,
+      "query_id": "rsigma-experiment-5ee652d8e93b44c5a73278527d93f1f2",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 4,
+      "wall_ns": 16949421,
+      "query_id": null
+    },
+    {
+      "route": "projection",
+      "iteration": 5,
+      "wall_ns": 4238238,
+      "query_id": "rsigma-experiment-cece643282804332b02cc2c862a92439",
+      "read_rows": 8,
+      "projections": [
+        "default.events.counts_by_e"
+      ],
+      "marks": 1,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "hot",
+      "iteration": 5,
+      "wall_ns": 7624579,
+      "query_id": "rsigma-experiment-8d52625d307343b89e5834f152ad7544",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pin",
+      "iteration": 5,
+      "wall_ns": 14988997,
+      "query_id": "rsigma-experiment-10afe51c0bd04d5fa5f61fa0a951a9e0",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 0,
+      "files": 4,
+      "groups": 4
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 5,
+      "wall_ns": 25314575,
+      "query_id": "rsigma-experiment-de10d1a45406477baa9408b034204cdb",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 5,
+      "wall_ns": 17841413,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_lucene",
+      "iteration": 5,
+      "wall_ns": 5216503,
+      "query_id": null
+    },
+    {
+      "route": "projection",
+      "iteration": 6,
+      "wall_ns": 5099273,
+      "query_id": "rsigma-experiment-371d96387e364c87a03d31da31f05bc6",
+      "read_rows": 8,
+      "projections": [
+        "default.events.counts_by_e"
+      ],
+      "marks": 1,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_lucene",
+      "iteration": 6,
+      "wall_ns": 5251153,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 6,
+      "wall_ns": 12651994,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 6,
+      "wall_ns": 27342608,
+      "query_id": "rsigma-experiment-77c47c01b9464f139f7b559a2efdbd00",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pin",
+      "iteration": 6,
+      "wall_ns": 15126134,
+      "query_id": "rsigma-experiment-50b95e0be83f473bbafe056c1c007fc6",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 0,
+      "files": 4,
+      "groups": 4
+    },
+    {
+      "route": "hot",
+      "iteration": 6,
+      "wall_ns": 8258398,
+      "query_id": "rsigma-experiment-3d5f62831b7743879aead26aa81fbadf",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "hot",
+      "iteration": 7,
+      "wall_ns": 8109049,
+      "query_id": "rsigma-experiment-fc6bcd5b87dd48dfb2060607a67874bc",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "projection",
+      "iteration": 7,
+      "wall_ns": 3791159,
+      "query_id": "rsigma-experiment-086e4dec7fb745a1a4278dfb9eb5e36e",
+      "read_rows": 8,
+      "projections": [
+        "default.events.counts_by_e"
+      ],
+      "marks": 1,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_lucene",
+      "iteration": 7,
+      "wall_ns": 5981590,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 7,
+      "wall_ns": 15510334,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 7,
+      "wall_ns": 25579504,
+      "query_id": "rsigma-experiment-023fb89aed044fc0856d8b024486b127",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pin",
+      "iteration": 7,
+      "wall_ns": 15282335,
+      "query_id": "rsigma-experiment-8d02edb78602465cafd326a5843e0e23",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 0,
+      "files": 4,
+      "groups": 4
+    },
+    {
+      "route": "pin",
+      "iteration": 8,
+      "wall_ns": 15791543,
+      "query_id": "rsigma-experiment-00e8267d545948598768efc44488c39d",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 0,
+      "files": 4,
+      "groups": 4
+    },
+    {
+      "route": "hot",
+      "iteration": 8,
+      "wall_ns": 10558924,
+      "query_id": "rsigma-experiment-5722532134e244febbdb53a513c123a7",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "projection",
+      "iteration": 8,
+      "wall_ns": 3875457,
+      "query_id": "rsigma-experiment-b919f5e671794a2cbf2b9eebf2676733",
+      "read_rows": 8,
+      "projections": [
+        "default.events.counts_by_e"
+      ],
+      "marks": 1,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_lucene",
+      "iteration": 8,
+      "wall_ns": 6294994,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 8,
+      "wall_ns": 14367586,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 8,
+      "wall_ns": 20714343,
+      "query_id": "rsigma-experiment-903ed40f86fb4c26a8db7624cf6edffa",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 9,
+      "wall_ns": 20306079,
+      "query_id": "rsigma-experiment-cb6d774b4ee74fdba92902bbd7bcc238",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pin",
+      "iteration": 9,
+      "wall_ns": 14408518,
+      "query_id": "rsigma-experiment-31803842e8434674aa477fff7785b34a",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 0,
+      "files": 4,
+      "groups": 4
+    },
+    {
+      "route": "hot",
+      "iteration": 9,
+      "wall_ns": 9300392,
+      "query_id": "rsigma-experiment-95e8cfe457de4ef6a5e9f088edb8976c",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "projection",
+      "iteration": 9,
+      "wall_ns": 4058753,
+      "query_id": "rsigma-experiment-d1e4f3eb8ce3438ebec844591a8cbeae",
+      "read_rows": 8,
+      "projections": [
+        "default.events.counts_by_e"
+      ],
+      "marks": 1,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_lucene",
+      "iteration": 9,
+      "wall_ns": 7938170,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 9,
+      "wall_ns": 14594487,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 10,
+      "wall_ns": 13547210,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 10,
+      "wall_ns": 25934401,
+      "query_id": "rsigma-experiment-39edc2eb1252423dbca50425ae13ab9a",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pin",
+      "iteration": 10,
+      "wall_ns": 15303566,
+      "query_id": "rsigma-experiment-ce9b1a3568b740d39d695bc5ceebe00d",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 0,
+      "files": 4,
+      "groups": 4
+    },
+    {
+      "route": "hot",
+      "iteration": 10,
+      "wall_ns": 8072374,
+      "query_id": "rsigma-experiment-fc4aa57377714875803e34f19d03c02a",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "projection",
+      "iteration": 10,
+      "wall_ns": 3905715,
+      "query_id": "rsigma-experiment-d0b0f8518e70409f87924165ef87007b",
+      "read_rows": 8,
+      "projections": [
+        "default.events.counts_by_e"
+      ],
+      "marks": 1,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pysigma_lucene",
+      "iteration": 10,
+      "wall_ns": 7553794,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_lucene",
+      "iteration": 11,
+      "wall_ns": 5541433,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_esql",
+      "iteration": 11,
+      "wall_ns": 14974205,
+      "query_id": null
+    },
+    {
+      "route": "pysigma_ch",
+      "iteration": 11,
+      "wall_ns": 25755722,
+      "query_id": "rsigma-experiment-18d2c70787d845f4a8a3e89b96d0a332",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "pin",
+      "iteration": 11,
+      "wall_ns": 15570405,
+      "query_id": "rsigma-experiment-7d91f69fce354ef288fb650897fd228f",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 0,
+      "files": 4,
+      "groups": 4
+    },
+    {
+      "route": "hot",
+      "iteration": 11,
+      "wall_ns": 7483233,
+      "query_id": "rsigma-experiment-b4250e1386c4403faa282ab565a6c15f",
+      "read_rows": 1000000,
+      "projections": [],
+      "marks": 123,
+      "files": 0,
+      "groups": 0
+    },
+    {
+      "route": "projection",
+      "iteration": 11,
+      "wall_ns": 3779751,
+      "query_id": "rsigma-experiment-7096163cd17a478c88684e651df9e9a5",
+      "read_rows": 8,
+      "projections": [
+        "default.events.counts_by_e"
+      ],
+      "marks": 1,
+      "files": 0,
+      "groups": 0
+    }
+  ],
+  "build_ns": 33936912,
+  "bytes_on_disk": 443,
+  "expected_count": 500000,
+  "projection_sql": "SELECT sumIf(n, lowerUTF8(if(toTypeName(`E`) = 'String', CAST(`E`, if(toTypeName(`E`) = 'String', toTypeName(`E`), 'Nullable(String)')), toString(throwIf(NOT (toTypeName(`E`) = 'String'), 'RSigma: scalar source schema changed')))) LIKE '%attack%') AS matches FROM (SELECT E, count() AS n FROM default.events GROUP BY E)",
+  "source_snapshot": 7006011679396872028,
+  "input_sha256": "473ce6101153c14100d8c6c22ed8f09cb96bb86d81043b62b48ec29af3ec3497",
+  "routes": {
+    "hot": {
+      "queries": [
+        "SELECT countIf(lowerUTF8(if(toTypeName(`E`) = 'String', CAST(`E`, if(toTypeName(`E`) = 'String', toTypeName(`E`), 'Nullable(String)')), toString(throwIf(NOT (toTypeName(`E`) = 'String'), 'RSigma: scalar source schema changed')))) LIKE '%attack%') AS matches FROM default.events"
+      ],
+      "settings": [
+        [
+          "precise_float_parsing",
+          "1"
+        ]
+      ],
+      "request": {
+        "rules": "title: contains\nname: contains\nlogsource: {category: test}\ndetection:\n  selection: {'E|contains': attack}\n  condition: selection\n",
+        "options": {
+          "database": "default",
+          "table": "events",
+          "distinct_mode": "exact",
+          "event_id_field": "id",
+          "timestamp_field": "@timestamp",
+          "array_fields": "Tags",
+          "as_of_unix_micros": "108000000"
+        },
+        "numeric_schema": {
+          "Value": "Int64"
+        },
+        "scalar_schema": {
+          "E": "String",
+          "E_case": "String",
+          "User": "String",
+          "Value": "Int64",
+          "Optional": "Nullable(String)"
+        },
+        "format": "default",
+        "warmups": 0,
+        "repeats": 1,
+        "pipelines": [
+          "name: direct_count\ntransformations:\n  - type: set_state\n    key: query_expression_template\n    val: SELECT countIf({query}) AS matches FROM {table}\n"
+        ]
+      },
+      "result_shape": "detection_count",
+      "warnings": []
+    },
+    "pin": {
+      "queries": [
+        "SELECT countIf(lowerUTF8(if(toTypeName(`E`) = 'String', CAST(`E`, if(toTypeName(`E`) = 'String', toTypeName(`E`), 'Nullable(String)')), toString(throwIf(NOT (toTypeName(`E`) = 'String'), 'RSigma: scalar source schema changed')))) LIKE '%attack%') AS matches FROM default.cold_pinned"
+      ],
+      "settings": [
+        [
+          "precise_float_parsing",
+          "1"
+        ]
+      ],
+      "request": {
+        "rules": "title: contains\nname: contains\nlogsource: {category: test}\ndetection:\n  selection: {'E|contains': attack}\n  condition: selection\n",
+        "options": {
+          "database": "default",
+          "table": "cold_pinned",
+          "distinct_mode": "exact",
+          "event_id_field": "id",
+          "timestamp_field": "@timestamp",
+          "array_fields": "Tags",
+          "as_of_unix_micros": "108000000"
+        },
+        "numeric_schema": {
+          "Value": "Int64"
+        },
+        "scalar_schema": {
+          "E": "String",
+          "E_case": "String",
+          "User": "String",
+          "Value": "Int64",
+          "Optional": "Nullable(String)"
+        },
+        "format": "default",
+        "warmups": 0,
+        "repeats": 1,
+        "pipelines": [
+          "name: direct_count\ntransformations:\n  - type: set_state\n    key: query_expression_template\n    val: SELECT countIf({query}) AS matches FROM {table}\n"
+        ]
+      },
+      "result_shape": "detection_count",
+      "warnings": []
+    },
+    "pysigma_ch": {
+      "queries": [
+        "SELECT * FROM events WHERE E ILIKE '%attack%'"
+      ],
+      "samples_ns": [
+        708269
+      ],
+      "warnings": [],
+      "settings": []
+    },
+    "pysigma_esql": {
+      "queries": [
+        "from rsigma-bench metadata _id, _index, _version | where E.caseless like \"*attack*\""
+      ],
+      "samples_ns": [
+        539248
+      ],
+      "warnings": [],
+      "settings": []
+    },
+    "pysigma_lucene": {
+      "queries": [
+        {
+          "query": {
+            "bool": {
+              "must": [
+                {
+                  "query_string": {
+                    "query": "E.caseless:*attack*",
+                    "analyze_wildcard": true
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "samples_ns": [
+        452373
+      ],
+      "warnings": [],
+      "settings": []
+    }
+  },
+  "engines": {
+    "image": "altinity/clickhouse-server@sha256:aec9534624af9142abe87aab1b51ff5bcca9e74ca3b7e58fead2c1ec5e157cdf",
+    "memory_bytes": 4294967296,
+    "cpus": 2,
+    "network": "rsigma-perf-02c296ca592c",
+    "version": "26.6.8.20004.altinityantalya\n",
+    "elasticsearch_image": "docker.elastic.co/elasticsearch/elasticsearch@sha256:79b4f1de4c15e6eca824723086a51e5934406d614d410cc11be77748cafac537",
+    "elasticsearch": {
+      "name": "23276428114f",
+      "cluster_name": "docker-cluster",
+      "cluster_uuid": "6jkxxxcRTlSde5EK270qJw",
+      "version": {
+        "number": "9.5.6",
+        "build_flavor": "default",
+        "build_type": "docker",
+        "build_hash": "fd1e8011342a0988e432b999cea4bf884ca120ed",
+        "build_date": "2026-10-28T22:37:54.387301573Z",
+        "build_snapshot": false,
+        "lucene_version": "10.5.2",
+        "minimum_wire_compatibility_version": "8.19.0",
+        "minimum_index_compatibility_version": "8.0.0"
+      },
+      "tagline": "You Know, for Search"
+    },
+    "es_heap_bytes": 2147483648,
+    "es_memory_bytes": 4294967296,
+    "es_cpus": 2,
+    "es_observed_limits": {
+      "Memory": 4294967296,
+      "MemorySwap": 4294967296,
+      "NanoCpus": 2000000000
+    }
+  },
+  "session": "A",
+  "revision": "b4306ad219576eca57cc792d6ca7d4653232a1f2",
+  "median_ms": {
+    "hot": 8.1641785,
+    "pin": 15.2042345,
+    "projection": 4.5893295,
+    "pysigma_ch": 25.295773,
+    "pysigma_esql": 15.82773,
+    "pysigma_lucene": 6.2669655
+  }
+}

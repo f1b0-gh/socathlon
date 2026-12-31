@@ -1,0 +1,16 @@
+{
+  "catalogue": "altinity/ice-rest-catalog@sha256:84c3a93979b4a9da952fb45f4fb82ce0d8b7e2d9cd337c2eb373f64baaf61293",
+  "loader": "altinity/ice@sha256:079385f50e6a7b7c9dfa2a40e07867778f10dc787276dc394a809f9a1626b8f1",
+  "object_store": "rustfs/rustfs@sha256:ed9210d6411d77ffceb70d94b964a3cb7d225983368bc25bebe01e995293dcc2",
+  "settings": {
+    "compile_expressions": "1",
+    "enable_filesystem_cache": "0",
+    "max_execution_time": "60",
+    "max_memory_usage": "1073741824",
+    "max_threads": "'auto(2)'",
+    "min_count_to_compile_expression": "3",
+    "use_query_cache": "0",
+    "use_query_condition_cache": "0",
+    "use_uncompressed_cache": "0"
+  }
+}

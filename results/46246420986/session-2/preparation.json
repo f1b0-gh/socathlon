@@ -1,0 +1,16 @@
+{
+  "absent_startup_and_first_plan_ns": 1043433,
+  "host": {
+    "build_ns": 414475645,
+    "coverage_bytes": 485,
+    "index_bytes": 619,
+    "startup_and_first_plan_ns": 1581765
+  },
+  "import_and_binding_ns": 6063981908,
+  "url": {
+    "build_ns": 664936272,
+    "coverage_bytes": 495,
+    "index_bytes": 702,
+    "startup_and_first_plan_ns": 1683192
+  }
+}

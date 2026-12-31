@@ -1,0 +1,97 @@
+{
+  "host-attack": {
+    "candidate": {
+      "files": 3,
+      "median_ms": 27.78737,
+      "planning_ms": 0.127802,
+      "row_groups": 48,
+      "s3_bytes": 3492871
+    },
+    "exact": {
+      "files": 8,
+      "median_ms": 43.964584,
+      "planning_ms": 0.0,
+      "row_groups": 128,
+      "s3_bytes": 9211442
+    },
+    "gain_percent": 36.79601289983775,
+    "identities": 144,
+    "paired_median_saved_ms": 16.499638
+  },
+  "host-beacon": {
+    "candidate": {
+      "files": 8,
+      "median_ms": 53.968635,
+      "planning_ms": 0.122597,
+      "row_groups": 128,
+      "s3_bytes": 9211442
+    },
+    "exact": {
+      "files": 8,
+      "median_ms": 53.308965,
+      "planning_ms": 0.0,
+      "row_groups": 128,
+      "s3_bytes": 9211442
+    },
+    "gain_percent": -1.2374466471070988,
+    "identities": 256,
+    "paired_median_saved_ms": 0.419996
+  },
+  "host-no-proof": {
+    "candidate": {
+      "files": 8,
+      "median_ms": 48.285961,
+      "planning_ms": 0.056765,
+      "row_groups": 128,
+      "s3_bytes": 9211442
+    },
+    "exact": {
+      "files": 8,
+      "median_ms": 48.056546,
+      "planning_ms": 0.0,
+      "row_groups": 128,
+      "s3_bytes": 9211442
+    },
+    "gain_percent": -0.4773855366134727,
+    "identities": 144,
+    "paired_median_saved_ms": 1.133267
+  },
+  "url-attack": {
+    "candidate": {
+      "files": 3,
+      "median_ms": 29.148635,
+      "planning_ms": 0.123252,
+      "row_groups": 48,
+      "s3_bytes": 3472149
+    },
+    "exact": {
+      "files": 8,
+      "median_ms": 51.251403,
+      "planning_ms": 0.0,
+      "row_groups": 128,
+      "s3_bytes": 9211594
+    },
+    "gain_percent": 43.12617158987824,
+    "identities": 144,
+    "paired_median_saved_ms": 23.050411
+  },
+  "url-beacon": {
+    "candidate": {
+      "files": 8,
+      "median_ms": 57.849671,
+      "planning_ms": 0.107537,
+      "row_groups": 128,
+      "s3_bytes": 9211594
+    },
+    "exact": {
+      "files": 8,
+      "median_ms": 56.889881,
+      "planning_ms": 0.0,
+      "row_groups": 128,
+      "s3_bytes": 9211594
+    },
+    "gain_percent": -1.6871014372485726,
+    "identities": 256,
+    "paired_median_saved_ms": -4.330524
+  }
+}

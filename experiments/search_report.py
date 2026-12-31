@@ -54,6 +54,18 @@ def campaign_identity(run, allow_legacy):
     return (run["revision"], *(workflow[k] for k in keys))
 
 
+def wildcard_routes(run):
+    """Earlier URL campaigns loaded only the normalized keyword field."""
+    mapping = run.get("elastic_mapping", {})
+    if "url_wildcard" not in mapping and "elastic_wildcard_body" not in run:
+        return set()
+    if mapping.get("url_wildcard") != {"type": "wildcard"} or not run.get(
+        "elastic_wildcard_body"
+    ):
+        raise ValueError("Incomplete Elasticsearch wildcard setup")
+    return {"wildcard"}
+
+
 def campaign(artifacts, *, allow_legacy=False):
     output = {}
     origins = set()
@@ -85,6 +97,11 @@ def campaign(artifacts, *, allow_legacy=False):
         ]:
             raise ValueError(f"{cohort} sessions differ in source or revision")
         routes = (control, candidate, *references)
+        if cohort == "url":
+            extra = wildcard_routes(first)
+            if extra != wildcard_routes(second):
+                raise ValueError("URL mappings differ between sessions")
+            routes += tuple(extra)
         comparisons = {}
         for run in runs:
             medians = route_medians(run, routes)

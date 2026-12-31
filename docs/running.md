@@ -40,7 +40,7 @@ Start the campaign after inspecting a successful smoke. Use a new output path fo
 | `engine/report.json` | Complete sessions, source hashes, fixture/layout, and output contracts |
 | `engine/<session>/report.json` | Generated queries, refusals, oracle, every warmup/sample, snapshots, physical counters and preparation costs |
 | `engine/<session>/cleanup.json`, `iceberg-cleanup.json` | Service and storage cleanup receipts. Inspect named resources if a run was interrupted. |
-| `summary.json` | Public summary containing the profile, completion state and numeric per-route session medians on success. |
+| `summary.json` | Profile, completion state and, on success, session medians plus the ordered public samples with route, iteration, warmup flag and client time in nanoseconds. |
 | `runner.log` | Progress and error details, including failures before the engine report exists |
 
 Archive the evidence and check its hashes before removing the specific run directory. On failure, keep partial evidence and repeat in a fresh output directory. The harness owns its containers, networks and volumes. Never run a global Docker prune as part of a campaign.
@@ -64,6 +64,6 @@ For an installation check with zero benchmark samples:
 gh workflow run benchmarks.yml --repo f1b0-gh/socathlon --ref main -f mode=package-check
 ```
 
-Only the numerical summary and completion state of a hosted run may be uploaded to the public repository (seven days). Full engine evidence includes source snapshots, generated queries and logs; retain it locally or in a private evidence store for a campaign.
+The aggregate workflow uploads only the public summary for seven days. It excludes generated queries, raw engine reports, logs and source snapshots. Keep full aggregate evidence locally or in a private evidence store. The search and Iceberg workflows publish their own experimental artifacts. [Check the archived measurements](evidence.md) without starting services.
 
 This public repository has GitHub Actions enabled. A standard public `ubuntu-24.04` runner provides four vCPUs, 16 GB RAM and 14 GB SSD. Free space after tool installation and Docker pulls can vary. A hosted smoke tests correctness on that VM. A hosted campaign provides a same-VM comparison. For reference figures, retain the full evidence on a quiet dedicated Linux host with controlled hardware and storage. [GitHub runner specifications](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) · [Manual workflow dispatch](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)

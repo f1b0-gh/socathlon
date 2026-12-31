@@ -107,6 +107,32 @@ def broad(args, services, client, ice, out):
     }
 
 
+def elastic_document(row):
+    # Preserve the raw URL. The wildcard field needs the fixture's Unicode
+    # lowercase semantics, including ATTACK in part 2.
+    raw = row["url"]
+    return row | {"url_wildcard": None if raw is None else raw.lower()}
+
+
+def elastic_url_bodies(generated):
+    def scoped(predicate):
+        filters = [
+            predicate,
+            {"term": {"site": "paris"}},
+            {"range": {"ts_ms": {"gte": 1000, "lt": 2000}}},
+        ]
+        return {
+            "size": 1000,
+            "track_total_hits": True,
+            "_source": False,
+            "sort": ["occurrence", "event_id"],
+            "query": {"bool": {"filter": filters}},
+        }
+
+    native = {"wildcard": {"url_wildcard": {"value": "*attack*"}}}
+    return scoped(generated), scoped(native)
+
+
 @contextmanager
 def url_routes(args, services, client, ice, out, *, elastic_index="url-bench"):
     import pyarrow.parquet as pq
@@ -123,34 +149,24 @@ def url_routes(args, services, client, ice, out, *, elastic_index="url-bench"):
     def batches():
         for path in sorted(data.glob("*.parquet")):
             for batch in pq.ParquetFile(path).iter_batches(batch_size=2000):
-                yield batch.to_pylist()
+                yield [elastic_document(row) for row in batch.to_pylist()]
 
     mapping = {k: {"type": "long"} for k in ("occurrence", "event_id", "ts_ms")}
     mapping.update(
         site={"type": "keyword"},
         host={"type": "keyword"},
         url={"type": "keyword", "normalizer": "lowercase"},
+        url_wildcard={"type": "wildcard"},
     )
+    start = perf_counter_ns()
     verify(load_index(services, elastic_index, mapping, batches()), 1_000_000)
+    load_ns = perf_counter_ns() - start
     (compiled,) = python_conversion("pysigma_lucene", rule["rule"])
-    body = {
-        "size": 1000,
-        "track_total_hits": True,
-        "_source": False,
-        "sort": ["occurrence", "event_id"],
-        "query": {
-            "bool": {
-                "filter": [
-                    compiled["query"],
-                    {"term": {"site": "paris"}},
-                    {"range": {"ts_ms": {"gte": 1000, "lt": 2000}}},
-                ]
-            }
-        },
-    }
+    body, wildcard = elastic_url_bodies(compiled["query"])
 
-    def lucene():
-        return Outcome([r["sort"] for r in search_hits(services, elastic_index, body)])
+    def elastic(request):
+        hits = search_hits(services, elastic_index, request)
+        return Outcome([r["sort"] for r in hits])
 
     options = dict(rule["settings"], **pin["settings"])
 
@@ -180,9 +196,17 @@ def url_routes(args, services, client, ice, out, *, elastic_index="url-bench"):
             "snapshot": pin["snapshot_id"],
             "sql": query(rule["predicate"], expected_guard),
             "elastic_body": body,
+            "elastic_wildcard_body": wildcard,
             "elastic_mapping": mapping,
+            "elastic_load_ns": load_ns,
         }
-        yield {"scan": lake, "index": indexed, "lucene": lucene}, evidence, pin, rule
+        routes = {
+            "scan": lake,
+            "index": indexed,
+            "lucene": partial(elastic, body),
+            "wildcard": partial(elastic, wildcard),
+        }
+        yield routes, evidence, pin, rule
 
 
 def verify_url_scans(samples):
